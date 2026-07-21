@@ -1,6 +1,6 @@
 ---
 name: subagent-orchestration
-description: Coordinate subagents with orchestrator ownership. Use when broad exploration, dependency inspection, test triage, log summarization, research, review, or parallel implementation is needed; preserve automatic delegation for broad work, fork_context=false task packets, disjoint edit ownership, concise handoffs, and main-thread ownership of routing, planning, design judgment, root/shared artifacts, final integration, and user-facing decisions.
+description: Coordinate subagents with orchestrator ownership. Use when broad exploration, dependency inspection, test triage, log summarization, research, review, or parallel implementation is needed; preserve automatic delegation for broad work, fork_context=false task packets, disjoint edit ownership, concise handoffs, prompt termination after handoff, and main-thread ownership of routing, planning, design judgment, root/shared artifacts, final integration, and user-facing decisions.
 ---
 
 # Subagent Orchestration
@@ -65,6 +65,12 @@ Prefer concrete code-change worker subtasks with disjoint ownership over vague r
 After delegating, continue useful non-overlapping local work. Wait only when the next critical-path step depends on the result.
 
 When a handoff arrives, inspect the cited files, diffs, or commands needed for integration. Do not redo delegated exploration unless the handoff is incomplete or untrustworthy.
+
+## Subagent Cleanup
+
+The orchestrator must close or terminate every subagent promptly after receiving and recording its completed handoff. Do not leave finished subagents open or idle, even when concurrent-agent capacity is still available.
+
+Keep each subagent's name or identifier until termination is confirmed. Treat cleanup as part of consuming the handoff and complete it before context compaction can discard the identifier. If the handoff is incomplete and follow-up work is required, keep the same subagent only until that follow-up handoff finishes, then terminate it.
 
 ## Handoff Requirements
 
