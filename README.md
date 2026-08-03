@@ -1,6 +1,7 @@
 # AIPM
 
-AIPM is a set of Codex skills for keeping AI-assisted software work aligned with product intent, system architecture, package boundaries, and durable plans.
+AIPM is a set of Codex skills for keeping AI-assisted project work aligned with durable intent,
+authority, architecture, boundaries, plans, and safe workflow execution.
 
 It is for projects where local code edits are not enough. The goal is to make the important intent explicit in files, so an agent can reason from the project instead of from conversation history.
 
@@ -43,6 +44,9 @@ The remaining skills protect the workflow around that authority chain:
 - `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
 - `subagent-orchestration` routes substantive bounded work to profiled subagents while keeping
   authority, lifecycle cleanup, final judgment, and integration with the main agent.
+- `agent-environment-health` protects workflows by bounding and safely reclaiming agent-owned
+  temporary data, processes, listeners, locks, and session changes. It applies equally to
+  non-software work such as research, media, documents, data, and design tasks.
 
 AIPM also includes focused authority and ecosystem skills:
 
