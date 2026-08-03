@@ -34,11 +34,25 @@ AIPM treats documentation as an authority chain.
 
 The remaining skills protect the workflow around that authority chain:
 
-- `implementation-planning` keeps active work in `doc/plan.md`, phased so each phase has no more than one hard task.
-- `architectural-rework` makes heavy rework explicit, removal-first, and resistant to accidental compatibility layers.
+- `implementation-planning` keeps active work in `doc/plan.md` as a compact execution window with
+  one acceptance boundary and an independent completion review per phase.
+- `architectural-rework` makes heavy rework explicit, removal-first, resistant to accidental
+  compatibility layers, and concise enough to remain a temporary-state tracker rather than a
+  second design authority.
 - `exploration-memory` caches third-party source, documentation, paper, and research investigations under `doc/memory/`.
-- `failure-logging` records invalidated design or coding approaches under `doc/failures/`.
-- `subagent-orchestration` lets the main agent delegate broad exploration or review while keeping ownership of decisions and integration.
+- `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
+- `subagent-orchestration` routes substantive bounded work to profiled subagents while keeping
+  authority, lifecycle cleanup, final judgment, and integration with the main agent.
+
+AIPM also includes focused authority and ecosystem skills:
+
+- `gui` defines project GUI integration docs, feature mounts, reusable widget contracts, baseline
+  terminology, and bundled widget specifications without taking product behavior away from feature
+  docs.
+- `cargo-projects` adds strict Cargo workspace dependency, API documentation, integration-test, and
+  dependency-investigation rules on top of the generic workspace package policy.
+- `world-building` defines a dependency-first canon authority for physically grounded speculative
+  fiction, including foundations, capabilities, integrated designs, and time-indexed history.
 
 ## Real Workflows
 
