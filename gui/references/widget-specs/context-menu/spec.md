@@ -95,11 +95,12 @@ Spec CSS:
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  block-size: calc(measure("M", var(--font-size), 400) + 2 * var(--padding-y));
+  block-size: calc(measure("M", var(--font-size), var(--font-weight)) + 2 * var(--padding-y));
   inline-size: 100%;
   padding-inline: var(--padding-x);
   gap: var(--gap);
   border-radius: var(--radius);
+  font-weight: var(--font-weight);
   white-space: nowrap;
 }
 
@@ -178,6 +179,7 @@ Default variant: mixed command and selection.
   --padding-y: 6px;
   --gap: 8px;
   --radius: 4px;
+  --font-weight: 400;
 }
 
 .context-menu__row[data-state~="hover"] {

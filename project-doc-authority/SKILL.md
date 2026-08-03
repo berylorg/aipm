@@ -1,6 +1,6 @@
 ---
 name: project-doc-authority
-description: Maintain authoritative project documentation hierarchies. Use when Codex must decide where feature, system, package or subproject, project-declared domain, root or parent, plan, rework, research, failure, dependency, API, module, or process rules belong; route and reconcile design authority; preserve Goals/Decisions design structure; reconcile contradictions; or determine which document controls implementation.
+description: Maintain authoritative project documentation hierarchies. Use when Codex must decide where feature, system, package or subproject, additional project-declared, root or parent, plan, rework, research, failure, dependency, API, module, or process rules belong; route and reconcile design authority; preserve Goals/Decisions design structure; reconcile contradictions; or determine which document controls implementation.
 ---
 
 # Project Doc Authority
@@ -10,9 +10,9 @@ description: Maintain authoritative project documentation hierarchies. Use when 
 Use this default authority model unless the project explicitly declares a different one:
 
 1. Project instructions and skills define process and documentation taxonomy. Project-declared root or parent authority docs may refine that taxonomy when they exist.
-2. Project-declared domain authorities own facts within their declared semantic boundary. For
-   example, `doc/world/` may own fictional-world canon while feature docs own how users experience
-   or manipulate that canon.
+2. Additional project-declared authorities may own facts within a bounded semantic domain not
+   covered by the default feature, system, or package layers. Each declaration must name its owning
+   docs, scope, consumers, and conflict relationship to the default layers.
 3. Feature docs at `doc/features/<feature>/design.md` own user-visible product contracts for one feature.
 4. System docs at `doc/systems/<system>/design.md` own internal cross-feature or cross-package technical architecture.
 5. Workspace-project, package, or subproject `doc/design.md` files own that artifact's public boundary contract.
@@ -67,15 +67,15 @@ Feature docs outrank system and package docs for user-visible behavior. System a
 
 Supplemental feature files, including split docs and mockups, are authoritative only when linked from the feature `design.md` with their intended role.
 
-## Domain Authorities
+## Additional Authorities
 
-Use a project-declared domain authority when a bounded body of truth is neither user-visible product
-behavior nor implementation architecture. A fictional-world canon under `doc/world/` is one example.
+Use an additional project-declared authority when a bounded body of truth is neither user-visible
+product behavior nor implementation architecture and cannot be owned honestly by one package.
 
-Domain authorities own their declared facts. Feature docs own how those facts are presented or acted
-on by users, system docs own the architecture that realizes them, and package docs own local public
-boundaries. None of those consumers may silently redefine domain facts. If a feature goal requires a
-domain change, update or explicitly reconcile the domain authority before dependent design or code.
+The declaration must identify the owning documents, precise semantic boundary, expected consumers,
+and relationship to feature, system, and package authority. The additional authority owns only its
+declared facts; dependent docs must not silently redefine them. If a consumer requires those facts
+to change, update or explicitly reconcile the additional authority before dependent design or code.
 
 ## System Docs
 

@@ -51,6 +51,9 @@ AIPM also includes focused authority and ecosystem skills:
   docs.
 - `cargo-projects` adds strict Cargo workspace dependency, API documentation, integration-test, and
   dependency-investigation rules on top of the generic workspace package policy.
+- `rust-first-automation` selects Rust for complex, stateful, resumable, or multi-process project
+  automation when the project already uses or explicitly permits Rust, while retaining shell for
+  transparent one-shot commands and thin launchers.
 - `world-building` defines a dependency-first canon authority for physically grounded speculative
   fiction, including foundations, capabilities, integrated designs, and time-indexed history.
 

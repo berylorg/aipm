@@ -21,16 +21,14 @@ When a pillar conflicts with physics or another foundational rule, identify the 
 
 ## Placement In Project Authority
 
-Treat canonical world docs as a project-declared domain authority for in-world truth. Project
-instructions and explicit operator decisions still control process and protected changes. Feature
-docs own user-visible behavior and presentation, system docs own implementation architecture, and
-package docs own local public boundaries; those consumers must satisfy world canon without
-redefining it.
+Treat canonical world docs as a project-declared bounded authority for in-world truth. Follow the
+project's instructions and declared documentation hierarchy for process, protected changes, and
+conflict resolution. Canonical world docs own what is true in-world; consumer docs may describe how
+that truth is presented or implemented but must not redefine it.
 
-When a product goal or implementation contract conflicts with world canon, resolve the controlling
-world authority first or obtain an explicit decision to change it. When a world claim concerns only
-how users encounter or manipulate canon, route that behavior to the owning feature doc and keep the
-world doc limited to what is true in-world.
+When a product or implementation requirement conflicts with world canon, resolve the controlling
+world authority first or obtain an explicit decision to change it. Route non-canon behavior to its
+normal project authority and keep world docs limited to what is true in-world.
 
 ## World-Truth Hierarchy
 
