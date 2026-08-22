@@ -9,6 +9,7 @@ This reference is normative for creating, revising, executing, resuming, reviewi
 - Checkpoints
 - Creating a rework
 - Working in an active rework
+- Closing a rework
 - Verification
 
 ## Required REWORK.md Sections
@@ -97,7 +98,7 @@ When the durable plan has no active work, or has just completed all active work 
 rework reference points to an ongoing rework, reread `REWORK.md` before finalizing. If more
 incomplete checkpoints remain, feed only the next bounded checklist slice into the durable plan,
 not the whole checkpoint. If no incomplete checkpoints remain, verify the cutover boundary and
-close out the rework tracker according to the project's archival convention.
+close the rework as specified below.
 
 ## Creating A Rework
 
@@ -142,6 +143,23 @@ After each coherent step:
 - Keep one concise outcome-level verification item for the relevant boundary. Put commands, counts,
   and logs in the project's normal evidence location when one exists; otherwise retain the minimal
   command and result needed to make the outcome reproducible.
+
+## Closing A Rework
+
+Once the rework checklist is complete, close it by turning `doc/rework/<name>/` directly into the
+sibling `doc/rework/<name>.zip` with an ordinary available ZIP command. Commit the directory removal
+and ZIP addition together with the associated plan closure and any already-known reference updates
+under the applicable multi-agent VCS policy.
+
+Do not add archive manifests, hashes, temporary archives, central-directory inspection, test
+extraction, source/archive parity comparison, pre-deletion recomputation, or post-creation archive
+verification to this workflow. Rework closure is ordinary archival housekeeping, not an integrity or
+forensics boundary.
+
+Closed ZIPs are not authority, evidence, provenance, or reusable history. Do not link, index, search,
+extract, inspect, or edit them during ordinary work. Only explicit Operator direction may authorize
+forensic access; new replacement work starts from live authority under a new rework rather than
+reopening the closed one.
 
 ## Verification
 

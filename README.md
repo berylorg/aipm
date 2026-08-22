@@ -33,20 +33,39 @@ AIPM treats documentation as an authority chain.
 
 `project-doc-authority` keeps those layers ordered. It tells the agent where a decision belongs and forces contradictions to be resolved in the right authority layer before implementation depends on them.
 
+`engineering-rigor` establishes proportionate engineering requirements in authoritative
+`design.md` files. Its profile, modifiers, and any scope-specific guarantees define the effective
+contract for defensive behavior, failure handling, verification, and review. Implementation plans
+translate that contract into concrete work without becoming a second rigor authority.
+
 The remaining skills protect the workflow around that authority chain:
 
 - `implementation-planning` keeps active work in `doc/plan.md` as a compact execution window with
-  one acceptance boundary and an independent completion review per phase.
+  one acceptance boundary per phase. It derives concrete work and evidence from design authority,
+  performs a completion review for every phase, and uses independent review only when the effective
+  contract or evidence warrants it.
 - `architectural-rework` makes heavy rework explicit, removal-first, resistant to accidental
   compatibility layers, and concise enough to remain a temporary-state tracker rather than a
   second design authority.
 - `exploration-memory` caches third-party source, documentation, paper, and research investigations under `doc/memory/`.
 - `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
 - `subagent-orchestration` routes substantive bounded work to profiled subagents while keeping
-  authority, lifecycle cleanup, final judgment, and integration with the main agent.
+  authority, lifecycle cleanup, final judgment, and integration with the main agent. It routes
+  reviewer independence and depth from consequence and verifiability, not from a fixed
+  rigor-profile-to-model mapping.
+- `multi-agent-vcs` protects disjoint ownership and exact-path Git commits when multiple agents
+  share one working tree, excluding unrelated staged and unstaged work.
 - `agent-environment-health` protects workflows by bounding and safely reclaiming agent-owned
   temporary data, processes, listeners, locks, and session changes. It applies equally to
   non-software work such as research, media, documents, data, and design tasks.
+
+An optional retrieval layer is also available:
+
+- `rag-rat-project-docs` configures a pinned, Node-free rag-rat MCP integration over project
+  Markdown. When installed in a project, it uses semantic search to narrow document discovery and
+  blocks on structural and embedding-index convergence after AI-authored Markdown changes. The
+  filesystem remains authoritative, and exact or exhaustive work still uses direct reads and
+  filesystem search.
 
 AIPM also includes focused authority and ecosystem skills:
 
@@ -67,9 +86,15 @@ AIPM also includes focused authority and ecosystem skills:
 
 1. Design the feature with the AI.
 2. Ask the AI to update the architecture. This usually means system design docs and affected package docs.
-3. Review the docs.
-4. Ask the AI to plan the implementation in `doc/plan.md`.
-5. Ask the AI to start implementation.
+3. Declare the applicable engineering-rigor contract in the affected authoritative design docs.
+4. Review the docs.
+5. Ask the AI to plan the implementation in `doc/plan.md`.
+6. Ask the AI to start implementation.
+
+Each phase still receives completion review. Independent or adversarial review is required only
+when the effective rigor contract, a concrete consequence, weak verification, another authority,
+or the phase acceptance plan calls for it. Speculative hardening outside that contract does not
+block completion.
 
 By default, AIPM-style work stops after each planned phase for review, thread compaction, or both. Automated compaction between phases needs agent support; [Beryl](https://github.com/berylorg/beryl/) supports this model, though it is not 1.0 yet.
 
