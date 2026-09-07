@@ -30,11 +30,11 @@ The segmented status bar reads as a compact status or readout strip attached to 
 
 A segment may display several short readout pairs in one compact run.
 
-Interactive segments show hover, pressed, focused, and open feedback while retaining the compact status-bar appearance.
+Interactive segments show hover, pressed, and open feedback while retaining the compact status-bar appearance.
 
 # States
 
-Normal, hover, pressed, focused, disabled, active, open, and truncated.
+Normal, hover, pressed, disabled, active, open, and truncated.
 
 Passive segments use normal and truncated states only unless the project defines additional visual states.
 
@@ -42,7 +42,9 @@ Passive segments use normal and truncated states only unless the project defines
 
 Passive segments do not respond to activation.
 
-Interactive segments are controls. Clicking, tapping, or keyboard-activating an enabled interactive segment performs the segment's assigned behavior.
+Interactive segments are controls. Clicking or tapping an enabled interactive segment performs the segment's assigned behavior.
+
+Status bar segments do not receive keyboard focus or support keyboard interaction.
 
 A readout selector opens a selector, dropdown, or flyout for changing the value represented by the segment.
 
@@ -103,11 +105,6 @@ Spec CSS:
   background: var(--background);
 }
 
-.segmented-status-bar__segment[data-state~="focused"] {
-  outline: var(--ring-width) solid var(--ring-color);
-  outline-offset: var(--ring-offset);
-}
-
 .segmented-status-bar__segment[data-state~="open"] {
   background: var(--background);
   color: var(--foreground);
@@ -163,12 +160,6 @@ Default variant: passive compact status bar.
 
 .segmented-status-bar__segment[data-state~="pressed"] {
   --background: #e2e8f0;
-}
-
-.segmented-status-bar__segment[data-state~="focused"] {
-  --ring-width: 2px;
-  --ring-color: #2563eb;
-  --ring-offset: -2px;
 }
 
 .segmented-status-bar__segment[data-state~="open"] {
