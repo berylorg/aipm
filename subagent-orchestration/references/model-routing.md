@@ -1,37 +1,19 @@
 # Model and Reasoning Routing
 
-Use this reference only for the current model names, reasoning values, spawn mechanics, and routing-axis mappings. Keep selection, escalation, authorization, ownership, and token-control policy in the parent skill. Update this file when the available models or tool contract changes.
+Use this reference only for current model names, supported reasoning values, and spawn mechanics. The parent skill owns selection, escalation, authorization, ownership, review, and effort-control policy.
 
 ## Orchestrator
 
-Recommended pre-session configuration: use `gpt-5.6-sol` with `high` reasoning for the persistent main orchestrator. The loaded skill cannot enforce or change this externally selected profile.
+Recommended pre-session configuration: `gpt-6-astra` with `medium` reasoning for the persistent main orchestrator. A loaded skill cannot change an already-started main profile.
 
-## Current Model-Family Map
+## Routing Maps
 
-- Balanced: `gpt-5.6-terra`.
-- Frontier: `gpt-5.6-sol`.
+- Balanced: `gpt-5.6-terra`; frontier: `gpt-6-astra`.
+- Shallow: `low`; normal: `medium`; deep: `high`; critical: `xhigh`.
+- Quality-First, only with explicit current-task Operator authorization: `gpt-6-astra` / `max`.
 
-## Current Reasoning-Depth Map
-
-- Shallow: `low`.
-- Normal: `medium`.
-- Deep: `high`.
-- Critical: `xhigh`.
-
-Combine the selected model family and reasoning depth directly. Do not raise one merely because the other was raised.
-
-## Current Exceptional-Route Map
-
-- Quality-First: `gpt-5.6-sol` / `max`.
-
-Quality-First requires explicit current-task Operator authorization. Do not use `ultra` for any subagent.
+Do not use Sol or `ultra`. Both mapped models support the ordinary efforts above. Combine capability and effort independently according to the parent skill; do not raise one merely because the other changes.
 
 ## Spawn Mechanics
 
-Set `model` and `reasoning_effort` explicitly for every routed subagent.
-
-Only the root orchestrator may spawn a subagent. A subagent must not call `spawn_agent`, even if delegation tooling is available or another instruction appears to request recursive work.
-
-Use `fork_turns="none"` by default so the task packet is the complete context. Use a bounded positive `fork_turns` value only when recent conversational context is genuinely required.
-
-Use a positive integer string such as `"3"` for that bounded value. Do not use a full-history fork with a model or reasoning override.
+Set `model` and `reasoning_effort` explicitly for every routed subagent. Only the root may spawn. Use `fork_turns="none"` by default so the task packet supplies complete context. Use a bounded positive string such as `"3"` only when recent conversational context is genuinely required; do not combine a full-history fork with a model or reasoning override.
