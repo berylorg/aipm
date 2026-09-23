@@ -92,9 +92,10 @@ AIPM also includes focused authority and ecosystem skills:
 6. Ask the AI to start implementation.
 
 Each phase still receives completion review. Independent or adversarial review is required only
-when the effective rigor contract, a concrete consequence, weak verification, another authority,
-or the phase acceptance plan calls for it. Speculative hardening outside that contract does not
-block completion.
+when the effective rigor contract, another authority, or the phase acceptance plan requires it,
+or when material consequences and gaps in objective evidence justify it. Weak verification alone
+does not require independent review of low-consequence work, and failures explicitly permitted
+by the contract do not block completion.
 
 By default, AIPM-style work stops after each planned phase for review, thread compaction, or both. Automated compaction between phases needs agent support; [Beryl](https://github.com/berylorg/beryl/) supports this model, though it is not 1.0 yet.
 
