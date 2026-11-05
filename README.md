@@ -37,35 +37,40 @@ AIPM treats documentation as an authority chain.
 `design.md` files. Its profile, modifiers, and any scope-specific guarantees define the effective
 contract for defensive behavior, failure handling, verification, and review. Implementation plans
 translate that contract into concrete work without becoming a second rigor authority.
+Review covers the complete affected acceptance boundary. Prior evidence may be reused when its
+relevant inputs and assumptions remain valid; corrections receive focused review without skipping
+required combined acceptance checks.
 
 The remaining skills protect the workflow around that authority chain:
 
 - `implementation-planning` keeps active work in `doc/plan.md` as a compact execution window with
-  one acceptance boundary per phase. It derives concrete work and evidence from design authority,
-  performs a completion review for every phase, and uses independent review only when the effective
-  contract or evidence warrants it.
+  one meaningful behavioral or architectural acceptance boundary per phase, including bounded
+  supporting work. It tracks the intended consumer and observable completion condition, derives
+  work and evidence from design authority, and reviews every phase under the effective contract.
 - `architectural-rework` makes heavy rework explicit, removal-first, resistant to accidental
   compatibility layers, and concise enough to remain a temporary-state tracker rather than a
   second design authority.
 - `exploration-memory` caches third-party source, documentation, paper, and research investigations under `doc/memory/`.
 - `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
-- `subagent-orchestration` routes substantive bounded work to profiled subagents while keeping
-  authority, lifecycle cleanup, final judgment, and integration with the main agent. It routes
-  reviewer independence and depth from consequence and verifiability, not from a fixed
-  rigor-profile-to-model mapping.
+- `subagent-orchestration` chooses direct work or bounded delegation by total team effort, while
+  keeping authority, lifecycle cleanup, final judgment, and integration with the main agent.
+  It defaults settled implementation work to GPT-6.1 Sol at medium effort when delegation is useful,
+  batches independent tool calls, and routes review from consequence and verifiability.
 - `multi-agent-vcs` protects disjoint ownership and exact-path Git commits when multiple agents
   share one working tree, excluding unrelated staged and unstaged work.
 - `agent-environment-health` protects workflows by bounding and safely reclaiming agent-owned
-  temporary data, processes, listeners, locks, and session changes. It applies equally to
+  temporary data, processes, listeners, locks, and session changes. Temporary execution artifacts
+  default to `.aipm/tasks/<name>/`, with run inputs and results retained until their last consumer
+  finishes, then cleaned up or preserved in a durable location. It applies equally to
   non-software work such as research, media, documents, data, and design tasks.
 
 An optional retrieval layer is also available:
 
 - `rag-rat-project-docs` configures a pinned, Node-free rag-rat MCP integration over project
-  Markdown. When installed in a project, it uses semantic search to narrow document discovery and
-  blocks on structural and embedding-index convergence after AI-authored Markdown changes. The
-  filesystem remains authoritative, and exact or exhaustive work still uses direct reads and
-  filesystem search.
+  Markdown. It uses semantic search to narrow discovery and reconciles coherent batches of
+  Markdown changes before semantic use or documentation handoff. A failed reconciliation blocks
+  dependent semantic retrieval; direct reads and unrelated work may continue in explicit degraded
+  mode, with stale-index disclosure at handoff. The filesystem remains authoritative.
 
 AIPM also includes focused authority and ecosystem skills:
 

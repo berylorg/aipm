@@ -1,6 +1,6 @@
 ---
 name: rag-rat-project-docs
-description: Use optional rag-rat semantic retrieval for project Markdown, especially AIPM-prescribed design, plan, rework, GUI, memory, failure, world, and package documents. Use when this skill is installed and work may discover, read, create, edit, move, or delete those documents; set up the pinned Node-free MCP integration when needed, search semantically before broad manual navigation, and block on a fully current index after AI-authored Markdown changes.
+description: Use optional rag-rat retrieval for project Markdown discovery, reading, and editing. Use for Node-free setup/recovery and index reconciliation after documentation edits, before relying on retrieval or handing off indexed docs.
 ---
 
 # rag-rat Project Docs
@@ -17,8 +17,9 @@ docs, plans, rework trackers, exploration memory, failure records, and project-d
 Archived obsolete rework documents may be deliberately excluded so they do not rank as live
 authority.
 
-Once per session, confirm the available `rag-rat` reports exactly version `0.23.0`. First use shell
-command discovery; do not invoke a missing executable. Do not silently accept another version.
+Once per session, confirm the available `rag-rat` reports exactly version
+`0.23.0`. First use shell command discovery; do not invoke a missing executable. Do not
+silently accept another version.
 
 If the executable, model, `rag-rat.toml`, initial index, or project-scoped Codex MCP configuration
 is absent or unhealthy, read [setup and recovery](references/setup-and-recovery.md). Never use
@@ -41,14 +42,16 @@ Node, npm, npx, or a package that transitively requires them for this integratio
   retrieval quality; directly read the returned source to confirm provenance. Use structural links,
   routing, exact inspection, and direct authoritative reads to validate decomposed authority.
 - If MCP search is unavailable, unhealthy, or returns `needs_reindex`, attempt the documented
-  recovery. Fall back to manual navigation only after making the degraded mode explicit; never
+  recovery once. Fall back to manual navigation after making the degraded mode explicit; never
   represent manual fallback as a successful semantic search.
 
-## Blocking Post-Write Barrier
+## Batched Index Reconciliation
 
-Immediately after an AI filesystem operation creates, changes, renames, moves, or deletes any
-indexed Markdown file, block before subsequent project work, retrieval, handoff, commit, or success
-claim. From the repository root, run these foreground commands in order:
+After a coherent batch of edits creates, changes, renames, moves or deletes indexed Markdown,
+reconcile once before relying on semantic retrieval or handing off the changed indexed
+documentation. A batch may span multiple filesystem operations. Direct reads remain authoritative
+while reconciliation is pending; source work and commits do not require an intervening index run.
+From the repository root, run these foreground commands in order:
 
 ```text
 rag-rat --json index --discover
@@ -59,9 +62,9 @@ Do not add `--max-seconds`. Require both commands to finish. Parse the reconcile
 only `status: "Current"` with zero failed or blocked chunks. A zero process exit code is not enough:
 `Blocked`, `Failed`, and `Partial` responses are freshness failures.
 
-The barrier applies once to all Markdown paths changed by one atomic filesystem operation. If a
-later operation changes another indexed Markdown file, run it again. It covers additions and
-deletions through discovery as well as embedding convergence.
+Reconcile all accumulated indexed Markdown changes together, including additions and deletions
+through discovery. Later edits require reconciliation before the next semantic use or documentation
+handoff, not after every write. Do not index excluded installed skills to satisfy this workflow.
 
 Do not substitute any of these weaker mechanisms:
 
@@ -71,10 +74,12 @@ Do not substitute any of these weaker mechanisms:
 - search-time auto-healing, because it is bounded and query-driven;
 - process exit status without inspecting structured reconciliation status.
 
-If the barrier fails, preserve the authoritative Markdown change, stop dependent work, report that
-the derived index is stale and include the failing status or diagnostic. Do not silently continue
-with manual navigation, repeatedly retry, alter the embedding model, rebuild unrelated state, or
-upgrade rag-rat without Operator direction.
+If reconciliation fails, preserve the authoritative Markdown changes and report the stale index
+with its failing status or diagnostic. Block semantic retrieval that depends on it; direct
+filesystem reads and unrelated implementation may continue in explicit degraded mode. A handoff
+must disclose the stale index and link directly to changed documents rather than claim freshness.
+Do not repeatedly retry, alter the embedding model, rebuild unrelated state or upgrade rag-rat
+without Operator direction.
 
 ## Concurrency And Scope
 
@@ -83,7 +88,8 @@ writers at copied databases, or launch an extra long-lived watcher. The strict m
 contract is unsupported on NFS and WSL2 `/mnt` filesystems where rag-rat documents file locks as
 unreliable; stop setup there and ask the Operator to use a native filesystem.
 
-Do not index secrets, generated dependencies, installed skills, Codex configuration, rag-rat state,
+Do not index temporary task execution artifacts (by default `.aipm/tasks/**`), secrets,
+generated dependencies, installed skills, Codex configuration, rag-rat state,
 vendored trees, or archived obsolete rework documents. Preserve any broader pre-existing rag-rat
 configuration rather than replacing it; add the project Markdown target without removing source or
 other targets the Operator already uses.

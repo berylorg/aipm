@@ -1,6 +1,6 @@
 ---
 name: workspace-package-policy
-description: Apply generic multi-package workspace rules. Use when working in repositories with workspace projects, subprojects, aggregating directories, modules, manifests, package-level design docs and engineering-rigor declarations, filesystem policies, .gitignore boundaries, ENV.md environment facts, or large source files that may need splitting.
+description: Apply generic workspace/package boundaries, manifests, filesystem and ignore policies, local environment facts, package design/rigor, API/test conventions, and source organization.
 ---
 
 # Workspace Package Policy
@@ -33,6 +33,12 @@ Honor `.gitignore` files and rules when doing anything with the project's filesy
 Environment-specific facts that are only true for one local agent or machine go in `ENV.md`. `ENV.md` must not be committed to version control. If `ENV.md` is discovered to be part of VCS, stop and treat it as a fatal error.
 
 Respect generated code, vendored code, lockfiles, and ignored paths according to project policy.
+
+For temporary execution files, follow `agent-environment-health`'s task artifact layout and
+lifecycle: default to `.aipm/tasks/<name>/` unless the project declares another location. Ensure
+`.aipm/tasks/` is ignored by version control and excluded from project documentation indexing when
+creating or integrating this storage. Do not ignore the whole `.aipm/` root if it contains durable
+project material, or relocate existing artifacts merely to adopt the default.
 
 ## Package-Level Design
 

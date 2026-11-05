@@ -1,6 +1,6 @@
 ---
 name: project-doc-authority
-description: Maintain project documentation authority. Use when deciding or reconciling where feature, system, package or subproject, additional project-declared, root or parent, plan, rework, research, failure, dependency, API, module, process, or engineering-rigor rules belong; preserving required Goals/Decisions/Engineering Rigor structure; resolving contradictions; or identifying what controls implementation.
+description: Resolve documentation ownership, taxonomy, required design structure, architecture readiness, decomposition, and conflicts. Use when placing or reconciling design, plan, rework, memory, failure, API, GUI, or process rules.
 ---
 
 # Project Doc Authority
@@ -107,6 +107,9 @@ Place each contract by asking who owns the fact:
 - Bounded non-product, non-architecture truth that no package can own belongs to a declared additional authority.
 - Temporary replacement progress belongs to the rework tracker, which points to target-state design authority.
 - Implementation order belongs to root `doc/plan.md`, derived from design authority.
+- Temporary execution inputs, outputs, logs, and artifacts follow `agent-environment-health`'s task
+  artifact lifecycle, defaulting to `.aipm/tasks/<name>/`. They supply evidence, not authoritative
+  decisions. Preserve lasting knowledge in established design, memory, or failure locations.
 - Root or parent docs own a contract only when the project explicitly assigns them that role.
 
 Do not duplicate shared rules in child docs unless needed to define child-owned behavior.
@@ -140,6 +143,11 @@ needed for that update, but it does not authorize implementation against an unre
 ## Parent Consultation
 
 Before implementing in a workspace project or changing child docs, consult relevant feature, system, package, and project-declared parent or root authority docs. This is a workflow rule; do not add reminders such as "consult parent design" or "inherits parent contract" to design docs unless the operator explicitly asks for that wording.
+
+Reuse established authority readings while unchanged. On continuation, inspect changed requirements
+and unresolved questions rather than rereading the entire authority chain. Consult exact source
+when retained context is insufficient for a consequential decision; selective reading must still
+include applicable parent guarantees.
 
 ## Conflict Handling
 

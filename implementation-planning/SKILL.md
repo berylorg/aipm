@@ -1,164 +1,134 @@
 ---
 name: implementation-planning
-description: "Maintain root doc/plan.md implementation plans. Use before implementation work, including single-package work, to verify architecture readiness before creating or updating the authoritative plan; enforce # Scope and # Phase N status structure; keep one acceptance boundary per phase; pause and replan on material scope growth; maintain a compact sliding execution window; derive phase work, edge cases, verification, and proportionate completion review from applicable design authority and its effective engineering-rigor contract; record blockers; and respect other active planning authorities."
+description: Maintain authoritative implementation plans before any implementation work, including single-package changes. Use for architecture readiness, acceptance phases, scope changes, blockers, completion review, and compact resumable checkpoints in doc/plan.md.
 ---
 
 # Implementation Planning
 
 ## Core Rule
 
-Before implementation starts anywhere in a workspace, capture the work in the root `doc/plan.md`. The plan is authoritative for implementation sequencing and must derive from the design docs. Code changes must derive from the plan.
-
-Use this default unless a project explicitly declares another plan authority.
+Before implementation anywhere in a workspace, capture it in root `doc/plan.md` unless the project
+declares another plan authority. Plans derive from design docs and own sequencing; code derives
+from the plan. Reflect constraints from other active authorities without redefining their formats or workflows.
 
 ## Plan File State
 
-Interpret root `doc/plan.md` as:
+- Missing: no implementation work has ever been planned for the workspace.
+- Non-empty: active or pending work exists. Require `# Scope` and phase headings exactly of the
+  form `# Phase N: <description> (pending|wip|finished)`.
+- Empty: all previously planned phases are complete.
 
-- Missing: no implementation work has ever been planned for this workspace.
-- Present and non-empty: active or pending planned work exists.
-- Present and empty: planned work existed before and all phases are complete.
+## Sliding Execution Window
 
-When non-empty, `doc/plan.md` must contain:
+Keep readiness and the latest resumable milestone, not a historical ledger:
 
-- `# Scope`
-- one or more phase sections exactly in the form `# Phase N: <description> (pending|wip|finished)`
-
-Track readiness and the latest resumable milestone so later sessions can continue correctly.
-
-Treat `doc/plan.md` as a sliding execution window, not a historical ledger:
-
-- Keep the active `wip` phase detailed enough to execute and verify.
-- Keep every known future acceptance boundary as a `pending` phase. Detail only the few near-term phases; until activation approaches, later phases need only a heading and concise boundary summary.
+- Detail the active `wip` phase enough to execute and verify. As its milestone changes, retain the
+  current objective, implementation state, remaining work, unresolved decisions/findings, blockers,
+  applicable authority, and latest verification; remove superseded diagnostic narrative.
+- Keep every known future acceptance boundary `pending`; detail only near-term phases and give
+  later phases a heading and concise boundary summary.
 - Retain at most the immediately preceding `finished` phase as a short outcome.
-- Immediately after successful completion review and before more implementation, compact the phase: remove its checklist, investigation narrative, incremental results, and test history, retaining a concise verification result or durable evidence link.
-- Remove any older finished-phase outcome when a newer phase finishes.
-- Before compaction deletes material investigation or invalidated-approach history, preserve it through the applicable project research-memory or failure-record authority. Link it when useful; do not duplicate it in the plan.
-
-Reflect planning scope, input, sequencing, or continuation constraints from another active skill or project authority in `doc/plan.md` without redefining its format or workflow.
+- Before pruning material investigation or invalidated approaches, preserve lasting findings under
+  the applicable memory or failure authority. Keep needed run inputs/outputs through
+  `agent-environment-health`'s artifact lifecycle. Link instead of duplicating history, and update
+  active run references before cleanup deletes their targets.
 
 ## Planning Workflow
 
-1. Read the controlling feature, system, package or subproject, API, rework, and design docs, plus project-declared root or parent authorities.
-2. Stop if the request contradicts design authority; otherwise apply the architecture-readiness gate
-   to the actionable slice.
-3. Split only architecture-ready implementation work into small coherent phases.
-4. Mark the active phase `wip` and future phases `pending`.
-5. Include phase tasks, edge cases, verification, and resumable milestone details.
-6. Record any blocker in its phase before stopping.
+1. Read controlling authority. Reuse unchanged readings; on continuation inspect the active plan,
+   relevant tracker slice, changed requirements, and unresolved questions. Reread exact source
+   when retained context is insufficient for a consequential decision.
+2. Stop on a contradiction with design; otherwise apply the architecture-readiness gate below.
+3. Split ready work using the phase-sizing rules. Mark the active phase `wip` and future phases
+   `pending`; include tasks, relevant edge cases, verification, and a resumable milestone.
+4. Record blockers in their phase before stopping.
+
+For plan creation, scope/phase authoring, or authoring review, read applicable sections of
+[Plan Authoring Template and Edge-Case Prompts](references/plan-authoring.md) on first use or when
+rules change; reuse unchanged readings. Status updates, blocker recording, compaction, and clearing
+need only this file.
 
 ## Architecture-Readiness Gate
 
-Apply the `project-doc-authority` architecture-readiness review before authoring an implementation
-scope or phase, and repeat it when scope growth, diagnosis, or review exposes a previously hidden
-material choice.
+Apply `project-doc-authority`'s architecture-readiness review before authoring implementation scope
+or phases, and when diagnosis, review, or growth reveals a material choice. Authoritative decisions
+must determine ownership, boundaries, state/lifecycle, dataflow, failure/recovery, supported limits,
+and acceptance evidence wherever relevant. The plan translates these into work; it cannot choose
+the architecture. Private choices may remain open only when all allowed answers preserve the same
+contract, phase boundaries, and completion evidence.
 
-An actionable phase must be derivable from authoritative decisions without using the plan to choose
-among materially different architectures. Phase text may translate those decisions into ordering,
-work, edge cases, verification, and review, but it must not become the only place that defines
-ownership, public boundaries, lifecycle or state semantics, cross-boundary dataflow, failure or
-recovery behavior, supported limits, or acceptance evidence.
+For missing or contradictory choices, stop planning that slice and update the owning design
+authority first. Phases, rework items, tests, and source experiments cannot substitute for that
+decision. A bounded research/diagnosis phase may gather evidence only when evidence is its
+acceptance boundary and it does not authorize production implementation.
 
-If any such choice remains missing or contradictory, stop implementation planning for that slice and
-update the owning feature, system, package, subproject, GUI, API, or project-declared design authority
-first. Do not use an implementation phase, rework item, test expectation, or source experiment as a
-temporary architecture decision. A bounded research or diagnosis phase may gather evidence only when
-its acceptance boundary is the evidence itself and it does not authorize production implementation.
+Before splitting phases, resolve the effective `engineering-rigor` contract across applicable
+design scopes, using its inheritance and missing-declaration rules. An unambiguous contract needs
+no paperwork stop; unknown profiles, conflicting guarantees, and choices materially affecting
+implementation or acceptance require resolution in owning authority. Translate the operating
+envelope, defenses, failures, verification, and review into work without copying profile/modifier
+or catalog declarations into the plan.
 
-Implementation-private choices may remain open when every allowed choice satisfies the same
-authoritative contract and would not change phase boundaries or completion evidence.
-
-Resolve the effective engineering-rigor contract across every applicable design scope before
-splitting phases. Use the `engineering-rigor` rules for explicit inheritance and missing declarations;
-an unambiguous applicable contract need not cause a paperwork stop. Resolve any remaining choice
-that materially changes implementation or acceptance in its owning design authority before planning
-the affected slice. Do not guess an unknown profile or bypass a conflicting guarantee.
-
-Translate the contract's supported operating envelope, defensive behavior, failure handling,
-verification evidence, and review requirements into concrete phase work. Do not copy profile,
-modifier, or catalog declarations into `doc/plan.md`.
-
-Before creating a plan, authoring or revising scope or phase content, or reviewing authoring completeness, read [Plan Authoring Template and Edge-Case Prompts](references/plan-authoring.md) in full as normative. Status-only updates, blocker recording, phase compaction, and clearing use this file alone.
-
-Hacks, migration adapters, and untracked workarounds require explicit operator approval before they appear in the plan or code.
-
-If another active skill or project authority explicitly allows a constrained exception, that specific allowance takes priority over the generic workaround rule. The plan may include that exception only with the stated constraints, verification, and completion condition.
+Hacks, migration adapters, and untracked workarounds require explicit operator approval before
+entering plan or code. An explicit constrained allowance from another active authority takes
+priority; retain its constraints, verification, and completion condition.
 
 ## Phase Sizing
 
-Each phase must have exactly one primary acceptance boundary.
+Each phase delivers one observable behavior or necessary architectural capability with one primary
+acceptance boundary. Supporting helpers, refactorings, code paths, test strategies, verification,
+and intermediate commits may share it. Independent implementability, testability, reviewability,
+or resumability alone does not justify another phase.
 
-A phase may contain a tightly coupled task cluster only when no constituent task can be
-independently implemented, verified, reviewed, or resumed. If any constituent task can cross one
-of those boundaries independently, make it a separate phase.
+Separate distinct outcomes, unresolved material architectural decisions, and materially different
+risks needing separate acceptance. Shared feature/package ownership does not justify combining
+unrelated work. Task lists must not conceal distinct boundaries; integration phases may include
+bounded supporting changes under the readiness and scope-growth rules. Respect planning-window
+limits from other active authorities.
 
-Do not pack multiple hard tasks into one phase because they share a feature, package, or milestone. Split phases requiring broad investigation, independent code paths, or several verification strategies.
-
-Do not create numbered implementation sequences, subphases, tranche items, or checkpoint items
-inside a phase as substitutes for real phases. Any item substantial enough to carry its own status,
-completion result, resumable milestone, or review is a phase.
-
-An integration phase may connect and jointly verify already accepted components. It must not also
-implement those components or absorb unfinished component work.
-
-When another active skill or project authority limits the current planning window, keep phases inside that window.
+State the active milestone's production entry point or intended consumer, observable completion
+condition, and blockers. Explain why any prerequisite phase is necessary. Reassess decomposition
+before adding repeated component-only phases: callable helpers alone do not prove integration.
 
 ## Scope Growth
 
-Pause implementation immediately when material scope growth reveals another hard task or acceptance
-boundary.
-
-Add the newly discovered work as a separate phase and re-establish the execution order before
-continuing. Do not append it to the active phase or broaden that phase's acceptance boundary. Keep
-minor implementation details within the active phase only when they remain necessary to its existing
-acceptance boundary and do not create an independently implementable, verifiable, reviewable, or
-resumable unit.
-
-If scope growth reveals an unresolved architectural choice rather than merely another accepted-design
-task, apply the architecture-readiness gate before adding implementation phases. Correct the owning
-design authority first, then derive the new phases from it.
+Pause and replan when new work has a distinct outcome, unresolved material architecture, or a
+materially different risk requiring another acceptance boundary. Resolve missing design first,
+then add a separate phase and re-establish order before continuing; do not broaden the active
+boundary. Supporting helpers, tests, or commits necessary to its accepted behavior stay within it.
 
 ## Execution Rules
 
-When executing the plan:
-
-- Keep `doc/plan.md` status current.
-- Apply the scope-growth rule before implementing newly discovered hard work.
-- If a planned step cannot technically work, stop and notify the operator instead of quietly inventing a workaround.
-- In absence of more specific instructions, stop after one phase is finished.
-- If a phase cannot be completed, record the blocking issue in that phase before stopping.
-- Do not begin the next phase until the active phase has passed its completion review and has been
-  compacted.
-- When a phase is finished and later phases remain, stop according to the project's continuation
-  policy after performing that compaction.
-- When all phases in the current plan are finished, follow any continuation rules from other active skills or project authorities before declaring the plan complete.
+- Keep plan status current and apply scope-growth rules before implementing new work.
+- If a step cannot technically work, stop and notify the operator rather than invent a workaround.
+- If a phase cannot complete, record its blocker before stopping.
+- Finish review and compaction below before beginning or expanding another phase. Follow the
+  project's continuation policy; absent more specific instructions, stop after one finished phase.
+- Before declaring the plan complete, satisfy continuation rules from other active authorities.
 
 ## Completion Review
 
-Perform a completion review for every phase, including documentation-only, verification-only,
-integration, and no-change outcomes, before marking it `finished` or beginning the next phase.
-Review the completed work and evidence against the phase acceptance boundary and effective
-engineering-rigor contract.
+Review every phase, including documentation-only, verification-only, integration, and no-change
+outcomes, against its complete acceptance boundary and effective rigor contract before marking it
+`finished`. Review the behavior, not each intermediate helper/commit. Use focused development checks
+and required combined acceptance verification; apply `engineering-rigor` for reuse and corrections.
 
-Use an independent reviewer when the effective rigor contract, another applicable authority, or
-the phase acceptance plan requires it, or when material consequences and gaps in objective evidence
-justify it under `engineering-rigor`. Weak verification alone does not require independent review
-of low-consequence work. Otherwise, objective verification plus worker self-review and targeted
-main-thread validation may satisfy the completion review. Preserve explicit versioned requirements.
+Use an independent reviewer when rigor, other authority, or the acceptance plan requires it, or
+material consequences and objective-evidence gaps justify it. Weak verification alone does not
+require independence for low-consequence work. Otherwise objective verification, worker self-review,
+and targeted root validation may suffice. Preserve explicit versioned requirements.
 
-Treat a finding as blocking only when it identifies an unmet applicable guarantee or demonstrated
-material harm beyond the failures the effective contract permits. An understandable failed
-invocation, retry, or rebuild allowed by that contract is not a blocking defect. Keep speculative
-hardening non-blocking. Escalate a material undeclared exposure or consequence to the owning design
-authority; apply the scope-growth rule only if the corrected authority creates another hard task
-or acceptance boundary.
+Block only for an unmet applicable guarantee or demonstrated harm beyond permitted failures;
+allowed invocation failures, retries, and rebuilds are not defects. Keep speculative hardening
+non-blocking. Escalate material undeclared exposure/consequence to owning design authority; replan
+only if its correction creates another hard task or boundary. For blocking findings within the
+current boundary, retain `wip`, record and complete corrections, then repeat review.
 
-When completion review finds a blocking issue within the phase's acceptance boundary, keep the
-phase `wip`, record the corrective work in that phase, and address it before repeating review.
+On successful review, mark `finished` and immediately replace detailed tasks, edge cases, logs,
+investigation, incremental test results, and diary content with the heading and a few-line outcome
+containing verification or a durable evidence link. Remove any older finished outcome. Preserve
+findings and live artifact references according to the sliding-window rules before further work.
 
-After completion review succeeds, mark the phase `finished` and immediately compact it to its heading plus a
-few-line outcome that includes the verification result or a durable evidence link. Remove detailed
-tasks, edge cases, verification logs, investigation history, and resumable diary content. Perform
-this compaction before starting or expanding another phase.
-
-When all phases are complete and no active skill or project authority requires continuation, leave `doc/plan.md` empty unless the project declares another archival convention.
+When all phases are complete and no authority requires continuation, leave the plan empty unless
+the project declares another archival convention. Completed history belongs in version control
+or required evidence records, not an expanding plan or handoff ledger.

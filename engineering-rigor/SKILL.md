@@ -1,6 +1,6 @@
 ---
 name: engineering-rigor
-description: "Define and apply proportionate defensive-programming, verification, failure-handling, and adversarial-review requirements through mandatory # Engineering Rigor sections in authoritative feature, system, and workspace-project design.md files. Use when creating or revising design authority, selecting rigor profiles or modifiers, deciding whether robustness work or review findings are required, deriving implementation acceptance criteria, or calibrating review depth to trust, exposure, operating envelope, blast radius, and consequence."
+description: Define and apply versioned engineering-rigor contracts in design docs. Use for profile selection, inheritance, defensive behavior, failure handling, verification, acceptance, and review depth proportionate to exposure and consequences.
 ---
 
 # Engineering Rigor
@@ -98,6 +98,21 @@ alone does not require an independent reviewer. Mechanical production changes ca
 path under `production-application/v2` when objective evidence establishes the affected guarantees.
 These options do not override explicit independent-review requirements in a selected version,
 modifier, or other authority.
+
+Required independent review covers the complete affected acceptance boundary; it need not repeat
+for every intermediate helper or commit unless authority explicitly requires that frequency.
+After corrections, review affected guarantees and their interactions. Run focused checks during
+development and the required combined verification before acceptance. Reuse prior evidence only
+where relevant code, dependencies, configuration and assumptions remain unchanged; changed inputs,
+failures or unresolved concerns require affected checks again. Reuse never replaces missing
+integration evidence or an explicitly required acceptance check.
+
+Make reuse assessable without rereading the full investigation: identify the earlier result,
+relevant input identities and assumptions, and guarantees it covers. Use task/run manifests when
+needed under `agent-environment-health`; do not require one for every low-impact check. Correction
+reviews receive the changed inputs and affected guarantees plus references to still-qualified
+evidence. Broaden verification or review only when changed interactions, invalidated assumptions,
+failures, unresolved concerns, or explicit acceptance requirements justify it.
 
 Classify a review finding as blocking only when it identifies one of:
 

@@ -1,6 +1,6 @@
 ---
 name: subagent-orchestration
-description: Coordinate root-only, one-level subagents when they reduce total team effort or provide required independence; route model and reasoning deliberately while retaining authority, review, and safety gates.
+description: Coordinate root-only, one-level subagents when delegation saves total effort or supplies required independence. Use for task packets, model/effort routing, review, integration, efficient orchestration, and cleanup.
 ---
 
 # Subagent Orchestration
@@ -29,15 +29,24 @@ Keep authority and final integration of shared artifacts with the root. A worker
 
 ## Model and Reasoning Routing
 
-Before the first spawn, read [model routing](references/model-routing.md). It contains task-based starting routes, supported efforts, and spawn mechanics. Identify the deliverable and what makes it difficult, then choose model capability for the judgment required and reasoning depth for the analysis required; set both explicitly when supported. Use a fresh context and complete task packet by default.
+Before the first spawn, read [model routing](references/model-routing.md) for starting routes,
+effort limits, availability checks, and spawn mechanics. Identify the deliverable and difficulty;
+select model capability for judgment and reasoning depth for analysis, setting both explicitly
+when supported. Default to a fresh context and complete packet.
 
 Use the task routes as starting points, adjusting for ambiguity, complexity, consequence, and objective verifiability. Choose the appropriate route directly; do not require every task to start on Luna. Keep work on the configured main profile if a mapped route is unavailable and direct execution is safe and satisfies required independence; otherwise report the route as blocked.
 
-Escalate reasoning one level only when explicit rules are known but analysis depth is insufficient. Move to a more capable model when ambiguity, synthesis, or judgment quality is insufficient without automatically increasing effort. Repair missing context or unclear task packets before escalating. Partition broad extractive work before increasing model or effort. Use `xhigh` only where deeper reasoning has demonstrated value; consequence alone does not require maximum effort. The Quality-First exception requires explicit current-task Operator authorization; never select an unsupported or prohibited effort.
+Repair missing context/unclear packets and partition broad extraction before escalating. Increase
+reasoning one level only for insufficient analysis under known rules; increase model capability
+for insufficient ambiguity handling, synthesis, or judgment without automatically increasing effort.
+Use `xhigh` only for demonstrated depth needs; consequence alone does not require maximum effort.
+The routing reference defines supported/prohibited efforts and the Quality-First exception, which
+requires current-task Operator authorization. Review independence does not imply Astra or an extra
+Astra pass over every Sol result. Preserve acceptance gates regardless of route.
 
 ## Task Packets and Handoffs
 
-Before preparing, spawning, managing, or consuming a subagent task, read [delegation workflow](references/delegation-workflow.md) fully. It is normative for packet fields, active-agent handling, editing-worker warnings, and handoffs.
+Read the applicable sections of [delegation workflow](references/delegation-workflow.md) on first use or when relevant rules change. Reuse established readings while available and unchanged. It is normative for packet fields, active-agent handling, editing-worker warnings, and handoffs.
 
 For independent review, supply the raw artifact and controlling requirements without leaking an expected verdict or diagnosis.
 
@@ -49,8 +58,27 @@ A review finding blocks only for an unmet applicable guarantee or demonstrated m
 
 Start with the smallest useful fan-out. Parallelize only independent workstreams when it reduces critical-path time or independence is required. A subagent returns proposed follow-up partitions to the root.
 
+Scope review to the complete affected acceptance boundary rather than each intermediate helper or
+commit. Follow `engineering-rigor` for evidence reuse and review of corrections. Handoffs include
+only context needed for remaining work, with links to prior evidence instead of a completed-phase ledger.
+
 ## Efficient Operations and Cleanup
 
-Read governing instructions when required; otherwise reuse established findings and retrieve only the relevant changed section. Emit compact tool output: narrow excerpts and decision-relevant fields, with one representation when a tool duplicates text and structured results. Keep complete logs available when needed to diagnose failures. Where tools permit, wait 30–60 seconds for active work before checking again; preserve communication and resource-monitoring deadlines, and do not spawn a polling-only agent. Before repeating a test, inspect the effective changed inputs and prior failure or result. Retain all required checks; repeat them when inputs or evidence warrant it.
+Read governing instructions when required; otherwise reuse established findings and retrieve only
+the relevant changed section. Emit compact tool output: narrow excerpts and decision-relevant
+fields, with one representation when a tool duplicates text and structured results. Keep complete
+logs available through `agent-environment-health`'s task artifact lifecycle when later diagnosis
+or review needs them.
+
+When Code Mode or equivalent orchestration is available, batch independent calls and filter their
+results inside it. Keep routine polling in a bounded loop that returns on completion, a meaningful
+state change, an error or decision requiring judgment, or the next communication/resource-monitoring
+deadline. Keep dependent operations and approval boundaries sequential. Do not return to model
+reasoning for every unchanged status, hide failures in filtered output, or wait beyond those
+deadlines. Where tools permit, wait 30–60 seconds for active work before checking again; do not
+spawn a polling-only agent.
+
+Before repeating a test, inspect the effective changed inputs and prior failure or result. Retain
+all required checks; repeat them when inputs or evidence warrant it.
 
 Close or terminate each subagent promptly after its completed handoff is consumed. Keep its identifier until termination is confirmed. If a handoff is incomplete, obtain missing task-local evidence from the same worker, then close it.
