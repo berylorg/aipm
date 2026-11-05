@@ -1,25 +1,22 @@
 ---
 name: gui
-description: Unified GUI documentation and implementation contracts, terminology, integration slots, feature GUI mounts, reusable widget specs, and built-in widget references. Use when naming, designing, implementing, reviewing, or documenting GUI windows, slots, feature GUI composition, widget specs, project-local widgets under doc/gui/widgets, external GUI spec registries, built-in controls, UI roles, widget CSS notation, or reusable GUI contracts.
+description: Define and apply GUI contracts, terminology, windows/slots, feature composition, reusable widgets, external spec registries, UI roles, and Spec CSS. Use for GUI naming, design, documentation, implementation, and review.
 ---
 
 # GUI
 
 ## Core Rule
 
-Use this skill for GUI implementation authority, GUI documentation structure, GUI terminology, reusable widget contracts, built-in widget references, project-local widget specs, external GUI spec registries, integration slots, and feature GUI mount descriptions.
+This skill owns GUI process, terminology, schemas, and bundled references. Projects own GUI facts
+in the locations below. Feature `design.md` owns product workflows, permissions, persistence,
+disabled/error behavior, and acceptance; GUI docs own composition, placement/layout, visual grouping,
+dependencies, mounting, and widget-local mechanics. Keep that authority boundary unambiguous.
 
-This skill owns the process, schemas, and bundled reference specs. The project repository owns project-specific GUI facts in `doc/gui/` and `doc/features/<feature>/gui.md`.
-
-Product behavior remains owned by `doc/features/<feature>/design.md`. GUI docs may describe composition, placement, layout, widget dependencies, and widget-local interaction mechanics, but they must not make feature behavior authority ambiguous.
-
-Do not introduce formal slot or mount parameters beyond the section shapes in this skill unless the operator explicitly approves a schema extension.
+Formal slot or mount schema extensions require explicit operator approval.
 
 ## Implementation Authority
 
-When implementing or reviewing project GUI code, treat `doc/gui/` and linked `doc/features/<feature>/gui.md` files as authoritative GUI contracts.
-
-GUI implementation must conform to:
+GUI implementation and review must conform to these authoritative contracts:
 
 - `doc/gui/integration.md` for OS windows, top-level layout, and slot existence.
 - `doc/features/<feature>/gui.md` for feature-owned mounted GUI composition.
@@ -28,36 +25,19 @@ GUI implementation must conform to:
 - Built-in widget specs bundled with this skill.
 - External widget specs registered in `doc/gui/external-specs.md`.
 
-If implementation needs GUI behavior, layout, slots, or reusable widget semantics not covered by those docs, update the authoritative GUI docs first.
-
-Feature `design.md` files still own product behavior, workflows, permissions, persistence rules, disabled and error behavior, and acceptance rules.
+Use only the listed project-local paths for new widget specs and contracts. Update GUI authority
+before implementing uncovered behavior, layout, slots, or reusable semantics.
 
 ## Workflow
 
 1. Read project documentation authority before changing GUI docs.
-2. Use `references/terminology.md` when naming common GUI concepts.
-3. Inventory each visible control and nontrivial composite in the requested GUI, then classify it as
+2. Consult the terminology catalog for naming and widget classification.
+3. Inventory each visible control and nontrivial composite, then classify it as
    built-in, project-local reusable, externally registered, or feature-local before writing
    composition prose.
 4. Create or select required reusable widget specs before describing how a feature configures and
    mounts those widgets.
-5. Put window and slot declarations in `doc/gui/integration.md`.
-6. Put feature-owned GUI composition in `doc/features/<feature>/gui.md`.
-7. Put reusable project widget specs under `doc/gui/widgets/<widget-name>/spec.md`.
-8. Put reusable project widget contracts under `doc/gui/widgets/contracts/<contract-name>.md`.
-9. Put external visible widget registries in `doc/gui/external-specs.md`.
-
-## Project GUI Locations
-
-Use these project-owned locations:
-
-- `doc/gui/integration.md` for windows and slot declarations.
-- `doc/gui/external-specs.md` for externally owned GUI specs visible in the project.
-- `doc/gui/widgets/<widget-name>/spec.md` for project-local reusable widget specs.
-- `doc/gui/widgets/contracts/<contract-name>.md` for project-local reusable GUI contracts.
-- `doc/features/<feature>/gui.md` for feature-owned GUI composition and mount declarations.
-
-Only use the paths listed above for new project-local widget specs and contracts.
+5. Place declarations, composition, specs, contracts, and registries in their owning locations above.
 
 ## Conditional Authoring References
 
@@ -67,11 +47,10 @@ Before creating, editing, reviewing, or implementing against reusable widget spe
 
 Before creating, editing, reviewing, or implementing UI roles or widget `Spec CSS`, read [widget styling authoring](references/widget-styling.md). It owns UI-role addressing, exact-value placement, selector restrictions, fallback coverage, and CSS notation. Read it together with the widget-authoring reference when the task creates or reviews a styled widget spec.
 
-Read the project-GUI and widget-authoring references when a task spans project GUI composition and reusable widget contracts or specs. Also read the widget-styling reference when that task authors or interprets UI roles or `Spec CSS`. Classification and terminology work that does not create, review, or implement against those artifacts does not require an authoring reference.
+Read all applicable references for tasks spanning those boundaries. Classification or terminology
+alone does not require an authoring reference.
 
 ## Feature GUI Composition Boundary
-
-Keep product workflows, permissions, persistence rules, disabled/error behavior, and acceptance rules in the feature `design.md`. Keep layout, widget composition, visual grouping, and slot mounting in `gui.md`.
 
 A feature GUI document configures and composes canonical widgets. It must not substitute for a
 widget spec by defining a control's reusable anatomy, general state model, generic interaction
@@ -97,14 +76,8 @@ Keep the catalog limited to broadly established GUI terminology. Do not add proj
 
 ## Widget Dependency Resolution
 
-Before creating a new widget spec, classify the widget as one of these:
-
-- Built-in reference from this skill.
-- Project-local reusable widget under `doc/gui/widgets/<widget-name>/spec.md`.
-- Externally registered widget from `doc/gui/external-specs.md`.
-- Feature-local arrangement that does not need a reusable widget spec.
-
-Use canonical widget names in docs and dependency lists.
+Apply the workflow's four-way classification before creating a widget spec. Use canonical widget
+names in docs and dependency lists.
 
 Create a project-local widget spec when the project intentionally adapts or overrides an existing
 built-in or external spec. Otherwise, create one when no built-in or external spec covers the
