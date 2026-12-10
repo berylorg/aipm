@@ -159,19 +159,6 @@ registered. Then run `codex plugin add aipm@project-tools`, using the actual mar
 name, and start a new session. To adopt a different revision, change `sha` and refresh
 the plugin from the updated marketplace.
 
-To disable individual skills, add entries like these to the consuming project's trusted
-`.codex/config.toml` and restart Codex. Each rule matches every skill with that exact name.
-
-```toml
-[[skills.config]]
-name = "rust-first-automation"
-enabled = false
-
-[[skills.config]]
-name = "world-building"
-enabled = false
-```
-
 ## License
 
 Apache License 2.0. See [`LICENSE`](LICENSE).
