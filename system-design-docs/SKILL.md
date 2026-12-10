@@ -15,7 +15,6 @@ Keep the documentation layers distinct:
 - Feature docs own user-visible product contracts: workflows, UI behavior, visible states, user-facing failure modes, and product-level acceptance rules.
 - System docs own internal architecture shared across features or packages: invariants, dataflows, consistency rules, lifecycle rules, storage/projection models, integration boundaries, and cross-package responsibility splits.
 - Package or subproject docs own one package's public boundary contract: what that package owns, exposes, guarantees, consumes, and refuses to own.
-- Rework trackers own temporary replacement state and must point at target-state design docs rather than becoming target-state authority.
 
 If the project declares a different documentation authority model, reconcile that authority before relying on `doc/systems/<system>/design.md` as authoritative.
 
@@ -47,7 +46,7 @@ Keep private implementation choices open when they cannot change the authoritati
 acceptance evidence. Treat a choice as unresolved when competing answers would change a participant's
 responsibility, externally observable behavior, failure semantics, resource guarantees, or required
 verification. Record the decision in the owning feature, system, or package design before creating
-an implementation phase; do not defer it to `doc/plan.md`, a rework tracker, tests, or source code.
+an implementation phase; do not defer it to work records, tests, or source code.
 
 ## Placement
 
@@ -83,7 +82,7 @@ Do not use a system doc for:
 
 - Purely user-visible workflows with no internal cross-package architecture.
 - One package's API boundary or private implementation details.
-- Temporary implementation plans, rework diaries, or migration status.
+- Temporary work plans or migration status.
 - Design decisions owned entirely by a more specific feature doc or package doc.
 
 ## Workflow
@@ -93,8 +92,7 @@ Before creating or changing a system doc:
 1. Read project instructions and any project-declared root or parent authority docs.
 2. Read the relevant feature docs for user-visible contracts the system must satisfy.
 3. Read relevant package `doc/design.md` files for package-owned boundaries.
-4. If an active rework applies, read its `doc/rework/<name>/REWORK.md` and target docs.
-5. Decide whether the rule belongs in a feature doc, system doc, package doc, or rework tracker.
+4. Read any applicable project constraints and locate the owning design document.
 
 When writing the system doc:
 
@@ -111,8 +109,7 @@ After writing the system doc:
 - Update any project-declared documentation catalog or authority file if the system doc is a new authoritative entry point and the project requires such a catalog.
 - Update related feature docs only with user-visible consequences and links to the system doc.
 - Update related package docs only with local package responsibilities and consumed contracts.
-- Update `doc/plan.md` or active rework trackers only after the actionable slice passes the
-  architecture-readiness review.
+- Schedule implementation only after the actionable slice passes architecture-readiness review.
 
 ## Conflict Handling
 

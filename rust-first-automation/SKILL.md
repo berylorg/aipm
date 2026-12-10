@@ -36,8 +36,8 @@ owns the protocol and state machine; the shell layer remains disposable and cont
 ## Replace Existing Automation
 
 - Route the replacement through implementation-planning before editing implementation.
-- Use architectural-rework when the old automation is live authority or the replacement changes
-  architecture. Do not leave dual authoritative implementations or a compatibility adapter.
+- Apply the project's cutover rules when replacing authoritative automation or changing
+  architecture. Keep one live implementation authority.
 - Reconstruct the required contract from authoritative docs, schemas, and acceptance tests rather
   than translating shell statements mechanically.
 - Preserve accepted historical evidence unchanged. A new implementation or input identity requires

@@ -47,12 +47,11 @@ The remaining skills protect the workflow around that authority chain:
   one meaningful behavioral or architectural acceptance boundary per phase, including bounded
   supporting work. It tracks the intended consumer and observable completion condition, derives
   work and evidence from design authority, and reviews every phase under the effective contract.
-- `architectural-rework` makes heavy rework explicit, removal-first, resistant to accidental
-  compatibility layers, and concise enough to remain a temporary-state tracker rather than a
-  second design authority.
 - `backlog` keeps the full delivery sequence in `doc/backlog.md` and selects ready work for the
   active implementation plan.
 - `demo` plans focused demonstrations and records explicit operator acceptance.
+- `architectural-rework` owns the replacement boundary, obsolete-material archive, and cutover
+  rules in `REWORK.md`. It puts delivery work in the backlog.
 - `exploration-memory` caches third-party source, documentation, paper, and research investigations under `doc/memory/`.
 - `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
 - `subagent-orchestration` chooses direct work or bounded delegation by total team effort, while
@@ -111,8 +110,8 @@ By default, AIPM-style work stops after each planned phase for review, thread co
 
 1. Define what is being replaced.
 2. Ask the AI to plan the rework.
-3. Review `doc/rework/<name>/REWORK.md` and the target docs it points to.
-4. Ask the AI to plan implementation in `doc/plan.md`.
+3. Review the cutover record in `doc/rework/<name>/REWORK.md` and the target design.
+4. Select ready work from `doc/backlog.md` and plan the current phase in `doc/plan.md`.
 5. Ask the AI to start implementation.
 
 The rework skill pushes the agent away from quietly adapting old code. Obsolete docs and source are archived, target-state docs stay authoritative, and incomplete cutover gaps remain visible.

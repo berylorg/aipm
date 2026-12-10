@@ -1,6 +1,6 @@
 ---
 name: architectural-rework
-description: Manage clean architectural replacement, obsolete-material archives, cutover gaps, bounded rework trackers, plan integration, and closure. Use for active reworks; prevent unapproved migration adapters and keep target design authoritative.
+description: Manage architectural replacement, archival of obsolete material, cutover gaps, and closure. Use when replacing a live architecture.
 ---
 
 # Architectural Rework
@@ -15,9 +15,14 @@ Do not migrate by keeping obsolete implementation alive behind adapters, compati
 
 During an active rework, do not preserve obsolete live behavior by naming it legacy, transitional, compatibility, or compile-only surface. If existing docs describe an obsolete behavior that way, reconcile the docs to the target architecture before implementing. Treat obsolete APIs, tests, protocol probes, and call paths as removal candidates unless the operator has explicitly approved a bounded exception.
 
-After target authority and the rework tracker exist, remove obsolete live docs and source from authoritative locations and live project membership. Do this even if the project temporarily stops building or running.
+After target authority and the cutover record exist, remove obsolete docs and source from
+authoritative locations and live project membership. A documented cutover gap may temporarily
+break build or runtime behavior.
 
-Temporary breakage is acceptable only inside an active tracked rework gap. Record that gap in the cutover boundary and checklist instead of hiding it with compatibility glue.
+The operator may authorize isolated qualification before cutover. Keep that work independent
+of the live execution path and record when production removal starts.
+
+Record the gap in the cutover boundary and track its resolution as a work item.
 
 Iterative work during a rework means iteratively adding the new target implementation after the obsolete implementation has been removed. It does not mean iteratively reshaping old code toward the target design.
 
@@ -34,8 +39,8 @@ An allowed cutover shim must be:
 
 - Minimal: only enough surface to connect a surviving edge to target-state replacement code.
 - Forward-facing: its design points at the target docs and replacement boundary, not the archived implementation.
-- Tracked: authorized in `# Cutover Boundary` with its short reason and removal condition. A
-  checklist item may track its removal but cannot authorize the shim.
+- Tracked: authorized in `# Cutover Boundary` with its short reason and removal condition.
+  Track removal as a work item.
 - Isolated: it does not import, wrap, call, extend, or preserve archived code.
 
 Do not create a shim that keeps obsolete models authoritative, routes new code through old shapes, or gradually migrates old implementation internals toward the target design. That is a migration adapter, not a cutover shim.
@@ -56,35 +61,23 @@ Obsolete material moves under the rework archive:
 - Obsolete docs: `doc/rework/<name>/old-doc/...`.
 - Obsolete source snapshots: `doc/rework/<name>/old-code/...`.
 
-The rework tracker is `doc/rework/<name>/REWORK.md`.
+The cutover record is `doc/rework/<name>/REWORK.md`. It links to the work sequence in
+`doc/backlog.md`. Use `backlog` to record checkpoints, work items, dependencies, and
+completion gates. Express cutover constraints as ordinary work requirements and keep their
+authority in the cutover record.
 
 A closed rework is sealed as `doc/rework/<name>.zip`; no live sibling `doc/rework/<name>/` directory remains. The ZIP is inert and nonreferable: the changed live repository is the result, and only explicit Operator-directed forensics may inspect the archive.
 
-The active durable plan must point to the active `doc/rework/<name>/REWORK.md`. The project's planning authority owns the durable-plan location and pointer format.
+Before handing off work, resolve material target-design gaps in the owning docs using
+`project-doc-authority`. Record a blocker on the affected work item until resolved. If
+`demo` is available, plan demos for observable replacement outcomes and include explicit
+operator acceptance in the corresponding work items. Reuse the same acceptance result
+when a phase and a replacement outcome share a demo.
 
-`REWORK.md` feeds the durable plan; it does not replace the project's planning authority or define that authority's work-item format.
-
-Do not add other tracker sections unless the operator explicitly requests one or a project-declared
-tracker convention requires one.
-
-Before a checklist item becomes actionable, every target-state decision it depends on must be
-complete and non-contradictory in an authoritative doc linked under `# Target Docs`. If authority is
-missing, retain only one short target-doc-gap item naming its owner or path, stop implementation,
-and correct that authority. Never make `REWORK.md` the temporary home of proposed or accepted
-target design.
-
-Apply the `project-doc-authority` architecture-readiness review to each target-doc slice before the
-tracker feeds it into the durable plan. A rework checkpoint may expose or point to an authority gap,
-but neither the checkpoint nor the plan may resolve that gap on behalf of the owning design doc.
-
-## Discovery Rule
-
-On any architectural rework task, read the active durable plan before source edits.
-
-If the durable plan points to an active rework, read its relevant tracker slice, applicable cutover constraints and controlling target-doc sections before relying on source. Reuse established readings while unchanged; continuation does not require rereading every linked target doc. Reread exact authority when retained context is insufficient for a consequential decision.
-
-If the user describes an active rework but the durable plan does not point to `doc/rework/<name>/REWORK.md`, reconcile the awareness docs first. Do not start implementation while the active rework authority is implicit or discoverable only from conversation history.
+Before source edits, read the current work, the relevant backlog slice, and the applicable
+cutover and target-design sections. Reuse unchanged readings.
 
 ## Required Workflow Reference
 
-Follow [Rework Tracker Workflow](references/rework-tracker-workflow.md) as normative for tracker structure, checkpoint selection, compaction, cutover and closure. Read the sections applicable to the current operation on first use or when relevant rules change; reuse established readings while available and unchanged. Read the complete closure procedure before undertaking closure. Do not improvise alternate tracker structures or execution flows.
+Follow [the rework workflow](references/rework-tracker-workflow.md) for the cutover record,
+archival, and closure. Read the complete closure procedure before closing a rework.
