@@ -1,0 +1,4 @@
+interface:
+  display_name: "Demo"
+  short_description: "Demonstrate behavior and record operator acceptance."
+  default_prompt: "Use $demo to prepare and verify a focused demonstration of the working behavior, then present it for explicit operator acceptance."

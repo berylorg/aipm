@@ -1,0 +1,4 @@
+interface:
+  display_name: "Delivery Backlog"
+  short_description: "Sequence delivery and select ready work."
+  default_prompt: "Use $backlog to update doc/backlog.md with delivery outcomes, dependencies, and acceptance gates, then identify the next ready item."
