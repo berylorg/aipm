@@ -56,7 +56,7 @@ The remaining skills protect the workflow around that authority chain:
 - `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
 - `subagent-orchestration` chooses direct work or bounded delegation by total team effort, while
   keeping authority, lifecycle cleanup, final judgment, and integration with the main agent.
-  It defaults settled implementation work to GPT-6.1 Sol at medium effort when delegation is useful,
+  It defaults settled implementation work to GPT-6.2 Sol at medium effort when delegation is useful,
   batches independent tool calls, and routes review from consequence and verifiability.
 - `multi-agent-vcs` protects disjoint ownership and exact-path Git commits when multiple agents
   share one working tree, excluding unrelated staged and unstaged work.
