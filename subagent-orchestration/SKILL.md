@@ -25,7 +25,9 @@ Do not delegate a microtask merely to use a cheaper route. Do not delegate when 
 
 Use one investigation owner for a question. The root performs targeted validation of that owner's cited evidence and changed inputs rather than duplicating the investigation. Give concurrent workers disjoint files, artifacts, subjects, or package boundaries. Reuse the same worker for corrections within its work unit; use a fresh context when independence is required.
 
-Keep authority and final integration of shared artifacts with the root. A worker must report an unassigned shared-contract change rather than apply it.
+Keep authority and final integration with the root. The root writes shared artifacts such as
+plans, design docs, memory topics, and failure records, or assigns one writer at a time.
+Concurrent writes require disjoint paths. Workers report unassigned shared changes to the root.
 
 ## Model and Reasoning Routing
 
@@ -48,7 +50,8 @@ Astra pass over every Sol result. Preserve acceptance gates regardless of route.
 
 Read the applicable sections of [delegation workflow](references/delegation-workflow.md) on first use or when relevant rules change. Reuse established readings while available and unchanged. It is normative for packet fields, active-agent handling, editing-worker warnings, and handoffs.
 
-For independent review, supply the raw artifact and controlling requirements without leaking an expected verdict or diagnosis.
+For independent review, supply the affected behavior, relevant artifact or diff, governing
+requirements, and available evidence. Keep the expected verdict out of the initial packet.
 
 ## Review and Parallelism
 
@@ -58,9 +61,9 @@ A review finding blocks only for an unmet applicable guarantee or demonstrated m
 
 Start with the smallest useful fan-out. Parallelize only independent workstreams when it reduces critical-path time or independence is required. A subagent returns proposed follow-up partitions to the root.
 
-Scope review to the complete affected acceptance boundary rather than each intermediate helper or
-commit. Follow `engineering-rigor` for evidence reuse and review of corrections. Handoffs include
-only context needed for remaining work, with links to prior evidence instead of a completed-phase ledger.
+Scope review to the complete affected acceptance boundary. Record what the review covers.
+For corrections, review changed guarantees and their interactions and reuse unaffected
+evidence under `engineering-rigor`. Handoffs carry remaining work and relevant evidence links.
 
 ## Efficient Operations and Cleanup
 

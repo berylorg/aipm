@@ -19,12 +19,16 @@ modifier declarations.>
 evidence, and the latest resumable milestone or blocker. Identify the active milestone's production
 entry point or intended consumer, observable completion condition and remaining blockers.>
 
+<If a demo is planned, identify the behavior, command or interaction, input, expected result,
+and operator acceptance status. Use the demo skill for the procedure when available.>
+
 # Phase 2: <one acceptance boundary> (pending)
 
 <Concise acceptance-boundary summary until this phase approaches activation.>
 ```
 
-The second phase illustrates a known future boundary; omit it when none exists. A non-empty plan has one active `wip` phase when implementation is underway; keep every known future acceptance boundary as `pending`. Use `finished` only after the required completion review, then compact the phase as directed by the main skill.
+Use one active `wip` phase and a short lookahead of ready `pending` phases. Use `finished`
+after completion review and any required demo acceptance, then compact the phase.
 
 ## Rigor-Derived Planning
 

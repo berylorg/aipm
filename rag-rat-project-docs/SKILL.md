@@ -13,8 +13,8 @@ or replaces a direct read before editing or relying on exact wording.
 
 This skill covers every Markdown file selected by the project's rag-rat Markdown target. That
 target must include active and supporting AIPM documents, including linked supplements, project GUI
-docs, plans, rework trackers, exploration memory, failure records, and project-declared authorities.
-Archived obsolete rework documents may be deliberately excluded so they do not rank as live
+docs, delivery records, exploration memory, failure records, and project-declared authorities.
+Archived obsolete documents may be deliberately excluded so they do not rank as live
 authority.
 
 Once per session, confirm the available `rag-rat` reports exactly version
@@ -90,6 +90,6 @@ unreliable; stop setup there and ask the Operator to use a native filesystem.
 
 Do not index temporary task execution artifacts (by default `.aipm/tasks/**`), secrets,
 generated dependencies, installed skills, Codex configuration, rag-rat state,
-vendored trees, or archived obsolete rework documents. Preserve any broader pre-existing rag-rat
+vendored trees, or archived obsolete documents. Preserve any broader pre-existing rag-rat
 configuration rather than replacing it; add the project Markdown target without removing source or
 other targets the Operator already uses.

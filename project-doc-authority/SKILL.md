@@ -1,6 +1,6 @@
 ---
 name: project-doc-authority
-description: Resolve documentation ownership, taxonomy, required design structure, architecture readiness, decomposition, and conflicts. Use when placing or reconciling design, plan, rework, memory, failure, API, GUI, or process rules.
+description: Resolve documentation ownership, design structure, architecture readiness, and conflicts across project documents.
 ---
 
 # Project Doc Authority
@@ -14,9 +14,10 @@ Use this authority model unless the project explicitly declares another:
 3. Feature docs at `doc/features/<feature>/design.md` own user-visible product contracts for one feature.
 4. System docs at `doc/systems/<system>/design.md` own internal cross-feature or cross-package technical architecture.
 5. Workspace-project, package, or subproject `doc/design.md` owns that artifact's public boundary contract.
-6. Rework trackers under `doc/rework/<name>/REWORK.md` own temporary replacement state and must point at target-state design docs.
-7. Root `doc/plan.md` owns implementation sequencing and must derive from design authority.
-8. Code must derive from `doc/plan.md` and must not contradict design docs.
+6. Specialized process records own only their declared process constraints.
+7. Root `doc/backlog.md` owns the full delivery sequence when present.
+8. Root `doc/plan.md` owns the current execution window and derives from design authority.
+9. Code must derive from `doc/plan.md` and must not contradict design docs.
 
 Design docs define target state; plans define execution order.
 
@@ -105,8 +106,7 @@ Place each contract by asking who owns the fact:
 - The rigor contract for a feature, system, or workspace project belongs to that scope's
   `# Engineering Rigor` section; applicable guarantees compose across the authority chain.
 - Bounded non-product, non-architecture truth that no package can own belongs to a declared additional authority.
-- Temporary replacement progress belongs to the rework tracker, which points to target-state design authority.
-- Implementation order belongs to root `doc/plan.md`, derived from design authority.
+- Delivery sequencing belongs to `doc/backlog.md`. Task-level execution belongs to `doc/plan.md`.
 - Temporary execution inputs, outputs, logs, and artifacts follow `agent-environment-health`'s task
   artifact lifecycle, defaulting to `.aipm/tasks/<name>/`. They supply evidence, not authoritative
   decisions. Preserve lasting knowledge in established design, memory, or failure locations.
@@ -135,8 +135,8 @@ would satisfy the same authoritative contract and acceptance boundary. Conversel
 named component, phase heading, test name, mockup, or source shape as a design decision when the
 controlling behavior or ownership remains unstated.
 
-If a material choice is missing, contradictory, or recorded only in `doc/plan.md`, `REWORK.md`, a
-checklist, source, test, research note, or failure note, stop implementation planning for that slice
+If a material choice is missing, contradictory, or recorded only outside design authority,
+stop implementation planning for that slice
 and update the owning design authority first. Bounded research or diagnosis may gather the evidence
 needed for that update, but it does not authorize implementation against an unresolved target.
 

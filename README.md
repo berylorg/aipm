@@ -50,6 +50,9 @@ The remaining skills protect the workflow around that authority chain:
 - `architectural-rework` makes heavy rework explicit, removal-first, resistant to accidental
   compatibility layers, and concise enough to remain a temporary-state tracker rather than a
   second design authority.
+- `backlog` keeps the full delivery sequence in `doc/backlog.md` and selects ready work for the
+  active implementation plan.
+- `demo` plans focused demonstrations and records explicit operator acceptance.
 - `exploration-memory` caches third-party source, documentation, paper, and research investigations under `doc/memory/`.
 - `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
 - `subagent-orchestration` chooses direct work or bounded delegation by total team effort, while
@@ -93,7 +96,7 @@ AIPM also includes focused authority and ecosystem skills:
 2. Ask the AI to update the architecture. This usually means system design docs and affected package docs.
 3. Declare the applicable engineering-rigor contract in the affected authoritative design docs.
 4. Review the docs.
-5. Ask the AI to plan the implementation in `doc/plan.md`.
+5. For longer work, sequence it in `doc/backlog.md`. Plan the current phase in `doc/plan.md`.
 6. Ask the AI to start implementation.
 
 Each phase still receives completion review. Independent or adversarial review is required only

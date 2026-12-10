@@ -87,8 +87,8 @@ exclude = [
 ```
 
 The broad Markdown include intentionally covers AIPM entry points, linked supplements, GUI docs,
-package-local `doc/design.md` files, world-building authorities and inboxes, plans, active rework
-trackers, memories, failures, and additional project-declared documents. Keep project-specific
+package-local `doc/design.md` files, world-building authorities and inboxes, delivery records,
+memories, failures, and additional project-declared documents. Keep project-specific
 secret or generated paths excluded. Do not narrow the target to only currently known filenames;
 new AIPM documents must be discoverable without a config edit.
 
