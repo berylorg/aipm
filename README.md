@@ -126,6 +126,52 @@ The rework skill pushes the agent away from quietly adapting old code. Obsolete 
 
 The generated structure is usually close, but `Non-goals` often need human cleanup because they encode product and architecture judgment.
 
+## Use AIPM as a pinned Codex plugin
+
+AIPM exposes its existing skill directories through one Codex plugin. To pin it for a
+project, add this entry to that project's `.agents/plugins/marketplace.json`. Merge it
+into `plugins` if the project already has a marketplace.
+
+```json
+{
+  "name": "project-tools",
+  "plugins": [
+    {
+      "name": "aipm",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/berylorg/aipm.git",
+        "sha": "<full-AIPM-commit-SHA>"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
+```
+
+Choose a published commit that contains the plugin manifest. From the consuming project
+root, register its marketplace with `codex plugin marketplace add .` if it is not already
+registered. Then run `codex plugin add aipm@project-tools`, using the actual marketplace
+name, and start a new session. To adopt a different revision, change `sha` and refresh
+the plugin from the updated marketplace.
+
+To disable individual skills, add entries like these to the consuming project's trusted
+`.codex/config.toml` and restart Codex. Each rule matches every skill with that exact name.
+
+```toml
+[[skills.config]]
+name = "rust-first-automation"
+enabled = false
+
+[[skills.config]]
+name = "world-building"
+enabled = false
+```
+
 ## License
 
 Apache License 2.0. See [`LICENSE`](LICENSE).
