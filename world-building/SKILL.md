@@ -77,42 +77,74 @@ Use these fixed inbox paths:
 
 ```text
 doc/inbox/idea/<idea-name>.md
-doc/inbox/intent/<intent-name>.md
-doc/inbox/idea/datasets/<dataset-name>/dataset.md
-doc/inbox/intent/datasets/<dataset-name>/dataset.md
+doc/inbox/idea/accepted/<idea-name>.md
+doc/inbox/idea/datasets/<dataset-name>/dataset.json
+doc/inbox/idea/accepted/datasets/<dataset-name>/dataset.json
 ```
 
-Use the dataset package forms only for structured data that cannot reasonably be represented as ordinary prose. Read the structured-dataset contract in [Canon Authoring Layout](references/canon-authoring-layout.md) before creating or promoting one. Do not create loose JSON or CSV files or alternate rough-idea or design-intent silos. Move documents or complete dataset packages out only through explicit promotion, admission, or rejection.
+Use the dataset package forms only for structured data that cannot reasonably be represented as ordinary prose. Read the structured-dataset contract in [Canon Authoring Layout](references/canon-authoring-layout.md) before creating, accepting, or admitting one. Do not create loose JSON or CSV files outside a dataset package or alternate idea silos. Move documents or complete dataset packages out only through explicit acceptance, admission, or rejection.
+
+Both inbox forms have idea authority. The `accepted/` subtree records an Operator-accepted outcome
+or direction; it is a commitment state, not another authority layer. Keeping a dataset for durable
+retention or selecting it as an input does not accept its claims or admit it to canon.
 
 ### Dependency Layers
 
-Enforce one-way dependencies among commitment layers:
+Enforce one-way dependencies among authority layers:
 
 - Canon may depend only on canon.
-- An intent may depend only on canon and other intents.
-- An idea may depend on canon, intents, and other ideas.
+- Any idea, accepted or unaccepted, may depend on canon and other ideas.
 
-When material is changed, promoted, rejected, or resolved, search both linked and semantic downstream dependencies: an idea can affect ideas, an intent can affect intents and ideas, and canon can affect canon, intents, and ideas. Update temporary selection guidance when it records an affected dependency. Revise affected consumers or leave them explicitly conditional; never silently substitute a surviving alternative.
+When material is changed, accepted, rejected, admitted, or resolved, search both linked and semantic downstream dependencies: an idea can affect other ideas, and canon can affect canon and ideas. Revise affected consumers or leave them explicitly conditional; never silently substitute a surviving alternative.
 
-Before promoting an idea outcome to intent, verify that every retained dependency is canon or intent. If any retained dependency is still an idea, stop for explicit manual Operator resolution; never promote that dependency or treat it as verified merely to unblock the requested promotion. After promotion, update dependent ideas to reference the new intent where applicable.
+Accepting an idea does not accept, verify, or admit any dependency and does not require its idea
+dependencies to be accepted. Preserve those dependencies explicitly so the accepted outcome remains
+conditional on unresolved upstream ideas.
 
-### Rough Ideas
+### Ideas
 
-Store exploratory, noncanonical, undecided world proposals under `doc/inbox/idea/`. Keep each ordinary idea concise and human-readable: preserve the proposed outcome, meaningful specifics, important interdependencies, and a compact provenance pointer when prior material exists. Use `doc/inbox/idea/datasets/<dataset-name>/` when the proposal is inherently structured data; its `dataset.md` remains the human-readable owner and its `data/` payloads carry the structured records. Do not inflate an idea into atomic verification declarations, exhaustive boundary warnings, coverage proofs, research reports, or canon-compliance audits.
+Store all noncanonical world proposals under `doc/inbox/idea/`. Keep unaccepted prose ideas in their
+declared placement outside `accepted/` and accepted prose ideas under
+`doc/inbox/idea/accepted/`. Keep each ordinary idea concise and human-readable: preserve the proposed
+outcome, meaningful specifics, important interdependencies, and a compact provenance pointer when
+prior material exists. Use
+`doc/inbox/idea/datasets/<dataset-name>/` for an unaccepted structured proposal and
+`doc/inbox/idea/accepted/datasets/<dataset-name>/` for an accepted one; its `dataset.json` is the
+sole package owner and manifest, and its adjacent JSON or CSV payloads carry the structured records.
+Do not add a parallel Markdown owner or inflate an idea into atomic verification declarations,
+exhaustive boundary warnings, coverage proofs, research reports, or canon-compliance audits.
 
 Choose idea boundaries and filenames by coherent concept and Operator direction rather than imposing a fixed subject taxonomy. An idea may cross technical, political, cartographic, historical, or story concerns when those concerns are materially interdependent.
 
-Only explicit Operator action may promote or reject an idea. An unselected idea remains an idea. Promotion removes the rough-idea document or complete structured-dataset package and creates or rewrites the corresponding design-intent form; do not retain parallel idea and intent copies. Rejection removes an idea only when the Operator explicitly chooses that outcome.
+Only explicit Operator action may accept or reject an idea. An unselected idea remains in its
+unaccepted idea path. Acceptance moves the document or complete structured-dataset package into the
+accepted subtree without changing its idea authority, admitting its dependencies, or creating a
+parallel copy. Rejection removes an idea only when the Operator explicitly chooses that outcome.
 
-### Design Intent
+### Accepted Ideas
 
-Store Operator-accepted outcomes or directions under `doc/inbox/intent/`. Intent remains noncanonical pending technical validation, reconciliation, authority routing, and canonical integration. It protects the accepted outcome or direction, not every proposed mechanism, number, interpretation, or supporting claim. Use `doc/inbox/intent/datasets/<dataset-name>/` for accepted structured data and keep its Markdown owner and payloads together as one package.
+Store Operator-accepted outcomes or directions under `doc/inbox/idea/accepted/`. Accepted material
+remains idea authority and noncanonical pending technical validation, reconciliation, authority
+routing, and canonical integration. It protects the accepted outcome or direction, not every
+proposed mechanism, number, interpretation, dependency, or supporting claim. Use
+`doc/inbox/idea/accepted/datasets/<dataset-name>/` for accepted structured data and keep its
+`dataset.json` owner and payloads together as one package.
 
-Keep intent concise. Preserve dependencies, accepted boundaries, unresolved choices, and compact pointers to reusable prior work, but defer atomic claim decomposition and full proof until admission work begins. If an intent conflicts with upstream authority or another claim, surface the conflict and seek Operator resolution or a canon-compatible route without silently weakening the accepted outcome.
+Keep an accepted idea concise. Preserve dependencies, accepted boundaries, unresolved choices, and
+compact pointers to reusable prior work, but defer atomic claim decomposition and full proof until
+admission work begins. If it conflicts with upstream authority or another claim, surface the
+conflict and seek Operator resolution or a canon-compatible route without silently weakening the
+accepted outcome.
 
 ### Admission Evidence And Canon
 
-When admitting intent, identify the focused canonical owner or owners, decompose the material claims inside admission evidence, traverse their upstream dependencies, reuse sufficient prior work, and verify only uncovered, stale, or materially different claims. Create or update canon and its admission evidence together, update affected authority links and consumers, and remove the intent only after its accepted outcome is fully resolved. Admit an inherently structured dataset as the complete `doc/world/datasets/<dataset-name>/` package defined by the canonical layout; never transcribe its records into Markdown merely to make them canonical.
+When admitting an accepted idea, identify the focused canonical owner or owners, decompose the
+material claims inside admission evidence, traverse their upstream dependencies, reuse sufficient
+prior work, and verify only uncovered, stale, or materially different claims. Create or update canon
+and its admission evidence together, update affected authority links and consumers, and remove the
+accepted idea only after its accepted outcome is fully resolved. Admit an inherently structured
+dataset as the complete `doc/world/datasets/<dataset-name>/` package defined by the canonical
+layout; never transcribe its records into Markdown merely to make them canonical.
 
 Use only the exact owner-and-evidence package contracts defined by the canon-authoring layout. For an explicit fictional physics admission, the Operator's explicit decision is sufficient approval evidence; record the exact approved departure and its boundaries without inventing empirical support. For an advancement, identify its explicit Operator approval and exact grant, list every canonical physical authority that permits that grant, and explain their compatibility. Physical possibility never enlarges approval or establishes an unstated capability; an absent grant is not permission.
 

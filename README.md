@@ -85,7 +85,9 @@ AIPM also includes focused authority and ecosystem skills:
   automation when the project already uses or explicitly permits Rust, while retaining shell for
   transparent one-shot commands and thin launchers.
 - `world-building` defines a dependency-first canon authority for physically grounded speculative
-  fiction, including foundations, capabilities, integrated designs, and time-indexed history.
+  fiction, including foundations, capabilities, integrated designs, and time-indexed history. It
+  separates acceptance of an idea from canon admission and uses explicit manifests for structured
+  dataset authority, payload membership, and provenance.
 
 ## Real Workflows
 

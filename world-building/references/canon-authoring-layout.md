@@ -5,6 +5,7 @@ This reference is normative. Read it in full before creating or restructuring ca
 ## Contents
 
 - Canonical filesystem
+- Structured dataset packages
 - Document contracts
 - Admission evidence
 - Temporal history authoring
@@ -18,10 +19,9 @@ doc/world/
   pillars.md
   datasets/
     <dataset>/
-      dataset.md
-      data/
-        <data-file>.json
-        <data-file>.csv
+      dataset.json
+      <data-file>.json
+      <data-file>.csv
       evidence/
         evidence.md
         <supporting-evidence>.md
@@ -82,42 +82,63 @@ Apply these filesystem rules:
 - The immediate advancement packages are the complete official advancement set. Adding, removing, or renaming a package, or materially changing its grant, requires explicit Operator approval.
 - Give each substantive claim one focused owner and link to it from consumers.
 - Use lowercase kebab-case names. Do not create `misc`, `unsorted`, or other authority-ambiguous buckets.
-- Keep canonical-owner files free of authoring candidates, unresolved proposals, research notes, and archived alternatives. Store rough ideas only under `doc/inbox/idea/` and design intents only under `doc/inbox/intent/`. Admission evidence may contain verification reasoning, research links, calculations, and rejected stronger interpretations under the exact evidence contract below, but never exploratory authoring candidates.
+- Keep canonical-owner files free of authoring candidates, unresolved proposals, research notes, and archived alternatives. Store all noncanonical proposals under `doc/inbox/idea/`, with Operator-accepted ideas in its `accepted/` subtree. Accepted is a commitment state within idea authority, not another authority layer. Admission evidence may contain verification reasoning, research links, calculations, and rejected stronger interpretations under the exact evidence contract below, but never exploratory authoring candidates.
 - Use one document per substantial authority, not one document per noun. Promote a subject to its own file when it recurs, owns several independent facts, has meaningful dependencies or a lifecycle, or will be changed independently.
 - Keep a simple subject as a section in its owning document. Use a directory-bearing subject package only where the canonical tree explicitly shows that form; otherwise do not introduce another directory level.
 
 ## Structured Dataset Packages
 
-Use structured dataset packages when the authoritative material is inherently tabular, graph-shaped, spatial, or otherwise machine-oriented and representing its records in Markdown would be impractical. The matching authority-layer forms are:
+Use structured dataset packages when the authoritative material is inherently tabular, graph-shaped, spatial, or otherwise machine-oriented and representing its records in Markdown would be impractical. Use these forms for unaccepted ideas, accepted ideas, and canon respectively:
 
 ```text
 doc/inbox/idea/datasets/<dataset>/
-  dataset.md
-  data/
-    <data-file>.json
-    <data-file>.csv
+  dataset.json
+  <data-file>.json
+  <data-file>.csv
 
-doc/inbox/intent/datasets/<dataset>/
-  dataset.md
-  data/
-    <data-file>.json
-    <data-file>.csv
+doc/inbox/idea/accepted/datasets/<dataset>/
+  dataset.json
+  <data-file>.json
+  <data-file>.csv
 
 doc/world/datasets/<dataset>/
-  dataset.md
-  data/
-    <data-file>.json
-    <data-file>.csv
+  dataset.json
+  <data-file>.json
+  <data-file>.csv
   evidence/
     evidence.md
     <supporting-evidence>.md
 ```
 
-Each package contains at least one JSON or CSV payload. Permit only lowercase kebab-case dataset, payload, and supporting-evidence names, no extra nesting beneath `data/`, and no loose structured files outside a dataset package. JSON and CSV are the admitted structured authority formats; another format requires an explicit layout amendment.
+Each package contains exactly one `dataset.json` owner and at least one JSON or CSV payload directly beside it. Permit only lowercase kebab-case dataset, payload, and supporting-evidence names, no payload subdirectories, and no loose structured files outside a dataset package. JSON and CSV are the admitted structured authority formats; another format requires an explicit layout amendment. Follow the project's storage and version-control policy for manifests and payloads.
 
-`dataset.md` is the human-readable authority entry point for the package. Begin it with one top-level title and `## Authority` using the normal `Owns` and `Depends on` fields. It then identifies every payload path and role, schema and version, stable identity and relationship semantics, units and coordinate frames where applicable, coverage and completeness boundary, null and uncertainty meaning, and the rules needed to interpret the records without inventing prose equivalents. Payload files carry canonical records only at the canon layer and only within the meaning and limits declared by `dataset.md`; neither a filename nor a generated-data location grants authority.
+`dataset.json` is the sole package authority entry point and machine-readable manifest; do not add a parallel Markdown owner. Use a project-defined, versioned schema that declares:
 
-Promote or reject one complete package. Canon may depend only on canon; intent datasets may depend on canon and intent; idea datasets may depend on canon, intent, and idea. Promotion removes the prior-layer package after the destination package and any required admission evidence are complete; do not retain parallel authority-layer copies.
+- Stable dataset ID matching the package directory name, title, authority layer, acceptance state for ideas, owned scope, and direct authority dependencies.
+- Every adjacent payload's path, role, exact byte length, SHA-256, and format or schema identity.
+- Stable record identities, relationship semantics, and dependency bindings needed to interpret the records.
+- Units, coordinate frames, coverage and completeness boundaries, and null or uncertainty meanings where applicable. Distinguish absent data from a verified empty result.
+- Validation-source identities and provenance where external source artifacts participate in validation.
+
+Project-relative validation sources may point outside the package. They are provenance inputs, not dataset payloads; identify their paths, authority, and SHA-256 when binding them to the evaluated revision. Keep field names and domain-specific schema definitions in project authority. Payload files carry canonical records only at the canon layer and only within the meaning and limits declared by the manifest; neither a filename nor a generated-data location grants authority.
+
+Both inbox package forms have idea authority. The accepted path records an Operator-accepted outcome
+or direction without admitting it to canon. Any project-defined retention status is independent of
+that acceptance state and does not accept all claims in its payloads.
+
+Consumers use an explicitly selected complete dataset directory. When selection is unresolved,
+report the candidates and obtain a selection rather than choosing one merely because it is the only
+candidate. Package membership comes only from `dataset.json`; consumers must not infer payloads
+from directory enumeration, combine packages silently, or substitute disposable generated outputs
+for declared source data. Read declared validation sources when required for validation, and follow
+declared authority dependencies for interpretation. Accepted and unaccepted idea packages and canon
+packages may coexist; any intended combination requires explicit selection and dependency bindings.
+
+Accept, admit, or reject one complete package. Canon may depend only on canon; every idea dataset,
+accepted or unaccepted, may depend on canon and other ideas. Acceptance moves an unaccepted package
+into the accepted subtree without changing its idea authority or accepting its dependencies.
+Admission removes the accepted package only after the canonical destination and required admission
+evidence are complete; do not retain parallel copies.
 
 ## Document Contracts
 
@@ -125,10 +146,12 @@ Put every substantive scope or authority statement in the focused document that 
 
 Give `pillars.md` the sections `## Construction Requirements`, `## Capability Targets`, and `## Boundaries`. Keep desired outcomes distinct from physical mechanisms and already-achieved capabilities.
 
-Begin every canonical owner document with one top-level title followed by an `## Authority` section that states:
+Begin every canonical Markdown owner document with one top-level title followed by an `## Authority` section that states:
 
 - **Owns:** one precise sentence naming the document's exclusive authority.
 - **Depends on:** direct links to every upstream authority needed to interpret or validate its claims, or `None` for a physical root.
+
+Structured dataset owners express the equivalent scope and dependencies in `dataset.json` under the manifest contract above.
 
 Then use sections appropriate to the authority type:
 
@@ -179,7 +202,7 @@ doc/world/designs/<design-kind>/<design-name>/
 
 Use `design.md` as the canonical entry point and focused owner. Use `evidence/evidence.md` as the primary admission record. In every package type, add focused supporting evidence files such as calculations, source analysis, or generated-result interpretation only when their independent size or reuse justifies them; do not create empty placeholders.
 
-For a canonical structured dataset, use the fixed `doc/world/datasets/<dataset>/` shape defined above. Use `dataset.md` as the canonical entry point, the JSON or CSV files beneath `data/` as its structured record payloads, and `evidence/evidence.md` as the primary admission record. Evidence establishes why the declared payloads and interpretation contract were admitted; it does not replace either the human-readable owner or its records.
+For a canonical structured dataset, use the fixed `doc/world/datasets/<dataset>/` shape defined above. Use `dataset.json` as the canonical entry point and manifest, the adjacent JSON or CSV files as its structured record payloads, and `evidence/evidence.md` as the primary admission record. Evidence establishes why the declared payloads and interpretation contract were admitted; it does not replace either the structured owner or its records.
 
 The primary admission record identifies the canonical owner and evaluated revision, admitted scope, atomic claims checked, upstream authorities, approval basis, applicable evidence and research, material assumptions or calculations, conflicts and downstream effects examined, rejected stronger interpretations, unresolved limits, and final verification result. For a structured dataset, it also identifies every admitted payload and schema version and demonstrates that the evidence covers the declared identity, relationship, unit, coordinate, coverage, completeness, null, and uncertainty contracts. Keep it proportional: omit inapplicable fields rather than manufacturing analysis. Link reusable external research from `doc/memory/` rather than copying it.
 
