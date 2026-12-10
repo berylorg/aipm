@@ -1,6 +1,6 @@
 ---
 name: failure-logging
-description: Log significant invalidated approaches and course corrections. Use when implementation, design, dependency exploration, migration, live testing, test execution, or operations reveal that an approach is technically invalid, unsafe, too costly, or contrary to design/plan authority and the lesson belongs under doc/failures/<scope>.md for future reasoning.
+description: Preserve significant invalidated approaches and course corrections under doc/failures. Use when design, implementation, dependency research, migration, testing, or operations reveal an approach is invalid, unsafe, too costly, or conflicts with design or plan authority.
 ---
 
 # Failure Logging

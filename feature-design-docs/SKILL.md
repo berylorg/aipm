@@ -1,6 +1,6 @@
 ---
 name: feature-design-docs
-description: Create and maintain authoritative feature-level design docs for user-visible product behavior at doc/features/<feature>/design.md. Use when defining product workflows, UI behavior, visible states, disabled/error states, acceptance rules, feature engineering rigor, feature-owned user interactions, supplemental feature docs, or mockups; use system-design-docs instead for internal cross-package architecture.
+description: Maintain authoritative feature docs for user-visible workflows, UI interactions and states (including disabled and error states), acceptance, rigor, supplements, and mockups. Use system-design-docs for shared internal architecture.
 ---
 
 # Feature Design Docs

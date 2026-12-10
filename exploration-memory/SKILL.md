@@ -1,6 +1,6 @@
 ---
 name: exploration-memory
-description: Preserve reusable notes from expensive third-party investigations under doc/memory. Use when academic or topic research, standards review, official documentation lookup, public repository inspection, package registry investigation, build-system-resolved dependency research, source-code exploration, benchmarks, algorithms, UX evidence, legal or regulatory references, or other external sources inform design, planning, implementation, or review and should be retained for reuse.
+description: Preserve reusable findings from costly external investigations under doc/memory. Use for research, standards, documentation, registries, resolved dependencies, source code, benchmarks, algorithms, UX evidence, or legal and regulatory sources that inform project work.
 ---
 
 # Exploration Memory
