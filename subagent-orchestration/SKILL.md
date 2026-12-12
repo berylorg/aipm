@@ -43,8 +43,8 @@ reasoning one level only for insufficient analysis under known rules; increase m
 for insufficient ambiguity handling, synthesis, or judgment without automatically increasing effort.
 Use `xhigh` only for demonstrated depth needs; consequence alone does not require maximum effort.
 The routing reference defines supported/prohibited efforts and the Quality-First exception, which
-requires current-task Operator authorization. Review independence does not imply Astra or an extra
-Astra pass over every Sol result. Preserve acceptance gates regardless of route.
+requires current-task Operator authorization. Independent review does not require
+`gpt-6.3-astra` or a second pass over every Sol result. Preserve acceptance gates regardless of route.
 
 ## Task Packets and Handoffs
 
