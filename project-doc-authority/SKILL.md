@@ -15,11 +15,11 @@ Use this authority model unless the project explicitly declares another:
 4. System docs at `doc/systems/<system>/design.md` own internal cross-feature or cross-package technical architecture.
 5. Workspace-project, package, or subproject `doc/design.md` owns that artifact's public boundary contract.
 6. Specialized process records own only their declared process constraints.
-7. Root `doc/backlog.md` owns the full delivery sequence when present.
-8. Root `doc/plan.md` owns the current execution window and derives from design authority.
-9. Code must derive from `doc/plan.md` and must not contradict design docs.
+7. `implementation-planning` owns work ordering and temporary working notes.
+8. Implementation follows the applicable design and approved assignment.
 
-Design docs define target state; plans define execution order.
+Keep design focused on the intended product, system and package contracts.
+Exclude work progress, task lists, historical results and temporary transition details.
 
 Exploration memory and failure notes support reasoning but never override design authority.
 
@@ -106,8 +106,8 @@ Place each contract by asking who owns the fact:
 - The rigor contract for a feature, system, or workspace project belongs to that scope's
   `# Engineering Rigor` section; applicable guarantees compose across the authority chain.
 - Bounded non-product, non-architecture truth that no package can own belongs to a declared additional authority.
-- Delivery sequencing belongs to `doc/backlog.md`. Task-level execution belongs to `doc/plan.md`.
-- Temporary execution inputs, outputs, logs, and artifacts follow `agent-environment-health`'s task
+- Work sequencing, progress, blockers and acceptance status belong to `implementation-planning`.
+- Temporary execution inputs, outputs, logs, and artifacts follow `agent-workspace`'s task
   artifact lifecycle, defaulting to `.aipm/tasks/<name>/`. They supply evidence, not authoritative
   decisions. Preserve lasting knowledge in established design, memory, or failure locations.
 - Root or parent docs own a contract only when the project explicitly assigns them that role.
@@ -116,7 +116,7 @@ Do not duplicate shared rules in child docs unless needed to define child-owned 
 
 ## Architecture Readiness
 
-Before implementation planning can schedule an actionable code phase, review the applicable
+Before implementing a change, review the applicable
 authority chain for the slice being planned. The architecture is ready when every unresolved choice
 whose alternatives would materially change the implementation boundary or its acceptance evidence
 has been decided in the document that owns that fact.
@@ -132,7 +132,7 @@ Check the following dimensions when they are relevant to the slice:
 
 Do not require a design doc to choose implementation-private mechanics when every reasonable choice
 would satisfy the same authoritative contract and acceptance boundary. Conversely, do not treat a
-named component, phase heading, test name, mockup, or source shape as a design decision when the
+named component, task title, test name, mockup, or source shape as a design decision when the
 controlling behavior or ownership remains unstated.
 
 If a material choice is missing, contradictory, or recorded only outside design authority,
@@ -151,6 +151,6 @@ include applicable parent guarantees.
 
 ## Conflict Handling
 
-If an operator request, plan, implementation, test, or note contradicts design or plan authority, stop and ask the operator to resolve it unless the task explicitly updates the authoritative docs first.
+If an operator request, plan, implementation, test, or note contradicts design authority, stop and ask the operator to resolve it unless the task explicitly updates the authoritative docs first.
 
 Design docs must not contradict themselves or each other. Fix any conflict in the authority chain before relying on lower-level docs or code.

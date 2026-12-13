@@ -22,7 +22,7 @@ Use this design structure:
 3. Second mandatory section: `# Decisions`.
 4. Third mandatory section: `# Engineering Rigor`.
 
-State goals as what product problem the feature solves, not how. Put only target-state decisions under `# Decisions`. Exclude implementation phases, migration steps, status notes, current-state excuses, process reminders, and historical commentary.
+State goals as what product problem the feature solves, not how. Put only target-state decisions under `# Decisions`. Exclude implementation steps, migration steps, status notes, current-state excuses, process reminders, and historical commentary.
 
 In `# Engineering Rigor`, select the feature scope's versioned rigor profile and modifiers using
 the `engineering-rigor` skill. Put user-visible consequence, recovery, trust, and exposure

@@ -34,7 +34,7 @@ Environment-specific facts that are only true for one local agent or machine go 
 
 Respect generated code, vendored code, lockfiles, and ignored paths according to project policy.
 
-For temporary execution files, follow `agent-environment-health`'s task artifact layout and
+For temporary execution files, follow `agent-workspace`'s task artifact layout and
 lifecycle: default to `.aipm/tasks/<name>/` unless the project declares another location. Ensure
 `.aipm/tasks/` is ignored by version control and excluded from project documentation indexing when
 creating or integrating this storage. Do not ignore the whole `.aipm/` root if it contains durable

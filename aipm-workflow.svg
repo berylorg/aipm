@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
   <title id="title">AIPM workflow</title>
-  <desc id="desc">Design authority feeds an optional delivery backlog and the active implementation plan. Each phase proceeds through implementation and acceptance, with reusable investigation and failure records.</desc>
+  <desc id="desc">Design guides checkpoint selection, implementation and acceptance. Retain working notes only when useful.</desc>
   <defs>
     <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
       <path d="M2,2 L10,6 L2,10 Z" fill="#aeb8c5"/>
@@ -31,7 +31,7 @@
   </defs>
   <rect class="canvas" width="1200" height="900"/>
   <text class="title" x="52" y="54">AIPM workflow</text>
-  <text class="subtitle" x="52" y="82">Design authority guides delivery. Ready work moves into the active plan.</text>
+  <text class="subtitle" x="52" y="82">Design authority guides delivery. Each checkpoint delivers a verifiable outcome.</text>
 
   <g id="memory-links">
     <path class="arrow-soft" d="M300 140 C515 100 730 100 945 158"/>
@@ -73,11 +73,11 @@
     <text class="caption" text-anchor="middle" x="740" y="294">parallel subagent exploration</text>
 
     <rect class="node plan" x="620" y="325" width="240" height="74"/>
-    <text class="label" x="642" y="353">Create doc/plan.md</text>
-    <text class="caption" x="642" y="376">active execution window</text>
+    <text class="label" x="642" y="353">Check readiness</text>
+    <text class="caption" x="642" y="376">optional working notes</text>
 
     <rect class="node work" x="620" y="465" width="240" height="74"/>
-    <text class="label" x="642" y="493">Execute next phase</text>
+    <text class="label" x="642" y="493">Work on checkpoint</text>
     <text class="caption" x="642" y="516">one capability at a time</text>
 
     <rect class="node work" x="500" y="670" width="210" height="72"/>
@@ -96,7 +96,7 @@
     <text class="caption" text-anchor="middle" x="855" y="801">parallel subagent exploration</text>
 
     <polygon class="decision" points="970,505 1040,465 1110,505 1040,545"/>
-    <text class="caption" text-anchor="middle" x="1040" y="501">New phases</text>
+    <text class="caption" text-anchor="middle" x="1040" y="501">More work</text>
     <text class="caption" text-anchor="middle" x="1040" y="520">needed?</text>
 
     <rect class="node work" x="1015" y="670" width="140" height="72"/>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Workspace"
+  short_description: "Organize temporary files and manage agent resources"
+  default_prompt: "Use $agent-workspace to centralize task artifacts, limit resource use and clean up owned resources after their last use."

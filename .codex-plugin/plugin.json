@@ -2,9 +2,8 @@
   "name": "aipm",
   "description": "Skills for project design, planning, engineering rigor, and delivery.",
   "skills": [
-    "./agent-environment-health",
+    "./agent-workspace",
     "./architectural-rework",
-    "./backlog",
     "./cargo-projects",
     "./demo",
     "./engineering-rigor",

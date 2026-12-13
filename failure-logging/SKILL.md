@@ -9,7 +9,7 @@ description: Preserve significant invalidated approaches and course corrections 
 
 When an implementation, live-test, dependency, or design approach is invalidated and the course correction is significant enough to preserve for future reasoning, log it under `doc/failures/<scope>.md` unless the project explicitly declares another failure-log path.
 
-Failure logs preserve durable lessons. They do not replace design docs, implementation plans, or bug trackers. If a failure changes target-state design, update the authoritative design docs. If it blocks implementation, update `doc/plan.md`.
+Failure logs preserve durable lessons. They do not replace design docs, implementation plans, or bug trackers. If a failure changes target-state design, update the authoritative design docs. Report blockers through `implementation-planning`.
 
 Keep one record per durable root failure. When later work exposes another symptom, invalidates an
 intermediate correction, or completes the same lesson, update and compact the existing record
@@ -21,7 +21,7 @@ superseded test inventories.
 
 Log a failure when:
 
-- A plan phase cannot work for a technical reason.
+- A planned approach cannot work for a technical reason.
 - A design assumption is contradicted by source code, tests, live behavior, upstream docs, or research.
 - A dependency behaves differently than expected in an integration-relevant way.
 - A migration, copy, restore, retry, cancellation, or rollback approach loses identity, state, provenance, permissions, or user intent.
@@ -45,7 +45,7 @@ Keep entries concise and actionable:
 - Evidence that invalidated it: command, test, source file, source doc, trace, or observed behavior.
 - Why it failed.
 - Course correction.
-- Affected design docs, plan phases, tests, or exploration memory notes.
+- Affected design docs, work items, tests, or exploration memory notes.
 - Remaining risks or follow-up questions.
 
 Avoid broad transcripts and speculative commentary.
@@ -54,7 +54,7 @@ Avoid broad transcripts and speculative commentary.
 
 1. Stop relying on the invalid approach.
 2. Decide whether the lesson is durable enough for `doc/failures/<scope>.md`.
-3. Update `doc/plan.md` if work is blocked or the implementation sequence changes.
+3. Use `implementation-planning` for blockers or changes in delivery order.
 4. Update authoritative design docs if target state changes.
 5. Add or update the one root failure note with evidence and course correction; merge or compact
    overlapping history rather than accumulating attempt diaries.

@@ -1,83 +1,55 @@
 ---
 name: architectural-rework
-description: Manage architectural replacement, archival of obsolete material, cutover gaps, and closure. Use when replacing a live architecture.
+description: Replace an existing architecture, choose a transition strategy, govern temporary coexistence or gaps, and verify complete cutover. Use when changing a live architectural boundary.
 ---
 
-# Architectural Rework
+# Architectural rework
 
-## Core Rule
+Optimize for a clean final architecture and the least total work to reach it.
+Derive the target from normal feature, system and package design authority using
+`project-doc-authority`. Identify obsolete responsibilities, surviving consumers
+and required continuity, including persisted state. Preserve useful implementation
+that already fits. Obsolete tests and interfaces need no preservation merely
+because they exist.
 
-Treat an architectural rework as a removal-first clean replacement with explicit authority, archive, and cutover boundaries.
+## Choose a strategy
 
-Do not migrate by keeping obsolete implementation alive behind adapters, compatibility layers, bridges, or transitional flows unless the operator explicitly approves that workaround.
+Choose by coupling, cost, required availability and the ability to qualify the
+replacement independently. Different boundaries may justify different choices.
 
-- Stop and ask the operator if the durable plan requires a step that cannot technically work without a migration adapter or untracked workaround.
+- Remove first when keeping old abstractions would distort the replacement.
+  Accept an explicit build or runtime gap where permitted.
+- Build independently when the current product must keep working or the new
+  capability can be exercised separately. Switch consumers when ready and
+  remove the obsolete path.
+- Replace in place when existing code fits the target and direct changes to
+  ownership, interfaces or dataflow are cheaper.
 
-During an active rework, do not preserve obsolete live behavior by naming it legacy, transitional, compatibility, or compile-only surface. If existing docs describe an obsolete behavior that way, reconcile the docs to the target architecture before implementing. Treat obsolete APIs, tests, protocol probes, and call paths as removal candidates unless the operator has explicitly approved a bounded exception.
+Avoid adapters, temporary APIs, dual writes, fallback routing or extra tests
+whose sole purpose is keeping intermediate states working. Do not invent a
+continuity requirement. Honor actual compatibility obligations. Require explicit
+authorization for exceptional temporary bridging and define its removal condition.
 
-After target authority and the cutover record exist, remove obsolete docs and source from
-authoritative locations and live project membership. A documented cutover gap may temporarily
-break build or runtime behavior.
+## Manage the transition
 
-The operator may authorize isolated qualification before cutover. Keep that work independent
-of the live execution path and record when production removal starts.
+Keep a single temporary `doc/rework/<name>.md` while a transition needs coordination.
+Include only the applicable design references, replacement boundary, chosen strategy,
+allowed dependencies or gaps, cutover constraints and removal conditions. Update it
+when those constraints change. Keep the target design clean.
 
-Record the gap in the cutover boundary and track its resolution as a work item.
+Delegate sequencing, implementation, review and acceptance to `implementation-planning`.
+Supply the record as a temporary constraint on affected work. Keep no separate work
+list, status tracker or acceptance history here. Read the applicable transition
+constraints before changing affected code.
 
-Iterative work during a rework means iteratively adding the new target implementation after the obsolete implementation has been removed. It does not mean iteratively reshaping old code toward the target design.
+Use version control to recover superseded material. Record a baseline revision if
+useful. Confirm recoverability before removing material and preserve unrelated or
+uncommitted work. Explicitly handle anything requiring retention outside version
+control. Routine reworks need no source snapshots or archive packaging.
 
-## Removal Gap And Cutover Shims
+## Close
 
-The intentional gap is the mechanism that prevents defaulting to incremental migration. Once
-obsolete code is archived, the surviving outer code may have jagged edges where dependencies used
-to exist. Authorize and briefly explain each gap in `# Cutover Boundary`. When an active durable-plan
-phase touches a gap, reflect that gap in the phase; do not copy unrelated gap history into the plan.
-
-Temporary cutover shims are allowed only after the obsolete implementation has been removed. They may connect surviving outer code to the new replacement boundary as that boundary is built.
-
-An allowed cutover shim must be:
-
-- Minimal: only enough surface to connect a surviving edge to target-state replacement code.
-- Forward-facing: its design points at the target docs and replacement boundary, not the archived implementation.
-- Tracked: authorized in `# Cutover Boundary` with its short reason and removal condition.
-  Track removal as a work item.
-- Isolated: it does not import, wrap, call, extend, or preserve archived code.
-
-Do not create a shim that keeps obsolete models authoritative, routes new code through old shapes, or gradually migrates old implementation internals toward the target design. That is a migration adapter, not a cutover shim.
-
-## Authority Model
-
-Target-state design stays in the normal authoritative locations:
-
-- User-visible feature behavior stays in authoritative feature docs.
-- Cross-feature or cross-package technical architecture stays in authoritative system docs.
-- Local package, subproject, or artifact boundary contracts stay in their authoritative package docs.
-- Project-declared root or parent authority docs are used only when the project assigns them a target-state role.
-
-New source code stays in final live source locations.
-
-Obsolete material moves under the rework archive:
-
-- Obsolete docs: `doc/rework/<name>/old-doc/...`.
-- Obsolete source snapshots: `doc/rework/<name>/old-code/...`.
-
-The cutover record is `doc/rework/<name>/REWORK.md`. It links to the work sequence in
-`doc/backlog.md`. Use `backlog` to record checkpoints, work items, dependencies, and
-completion gates. Express cutover constraints as ordinary work requirements and keep their
-authority in the cutover record.
-
-A closed rework is sealed as `doc/rework/<name>.zip`; no live sibling `doc/rework/<name>/` directory remains. The ZIP is inert and nonreferable: the changed live repository is the result, and only explicit Operator-directed forensics may inspect the archive.
-
-Before handing off work, resolve material target-design gaps in the owning docs using
-`project-doc-authority`. Record a blocker on the affected work item until resolved. If
-`demo` is available, plan demos for observable replacement outcomes and include explicit
-operator acceptance in the corresponding work items. Reuse the same acceptance result
-when a phase and a replacement outcome share a demo.
-
-Before source edits, read the current work, the relevant backlog slice, and the applicable
-cutover and target-design sections. Reuse unchanged readings.
-
-## Required Workflow Reference
-
-Follow [the rework workflow](references/rework-tracker-workflow.md) for the cutover record,
-archival, and closure. Read the complete closure procedure before closing a rework.
+Verify the intended consumers use the replacement, required continuity holds,
+gaps are resolved and obsolete paths, temporary bridges and superseded authority
+are gone. Check for lingering references and move any lasting decisions to their
+owners. Remove the transition record and its live links when cutover is accepted.

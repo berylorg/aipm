@@ -82,7 +82,6 @@ exclude = [
   "node_modules/**",
   "target/**",
   "vendor/**",
-  "doc/rework/**/old-doc/**",
 ]
 ```
 

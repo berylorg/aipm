@@ -70,7 +70,7 @@ evidence under `engineering-rigor`. Handoffs carry remaining work and relevant e
 Read governing instructions when required; otherwise reuse established findings and retrieve only
 the relevant changed section. Emit compact tool output: narrow excerpts and decision-relevant
 fields, with one representation when a tool duplicates text and structured results. Keep complete
-logs available through `agent-environment-health`'s task artifact lifecycle when later diagnosis
+logs available through `agent-workspace`'s task artifact lifecycle when later diagnosis
 or review needs them.
 
 When Code Mode or equivalent orchestration is available, batch independent calls and filter their

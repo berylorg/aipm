@@ -43,15 +43,13 @@ required combined acceptance checks.
 
 The remaining skills protect the workflow around that authority chain:
 
-- `implementation-planning` keeps active work in `doc/plan.md` as a compact execution window with
-  one meaningful behavioral or architectural acceptance boundary per phase, including bounded
-  supporting work. It tracks the intended consumer and observable completion condition, derives
-  work and evidence from design authority, and reviews every phase under the effective contract.
-- `backlog` keeps the full delivery sequence in `doc/backlog.md` and selects ready work for the
-  active implementation plan.
+- `implementation-planning` owns the one-line checkpoint inventory in `doc/backlog.md`.
+  Sequenced work follows document order. Unsequenced ideas await prioritization.
+  Use `doc/checkpoints/<id>.md` only for working context worth saving, then remove
+  it on acceptance. Each checkpoint delivers one verifiable outcome.
 - `demo` plans focused demonstrations and records explicit operator acceptance.
-- `architectural-rework` owns the replacement boundary, obsolete-material archive, and cutover
-  rules in `REWORK.md`. It puts delivery work in the backlog.
+- `architectural-rework` governs replacement and cutover in `doc/rework/<name>.md`.
+  It hands work management to `implementation-planning`.
 - `exploration-memory` caches third-party source, documentation, paper, and research investigations under `doc/memory/`.
 - `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
 - `subagent-orchestration` chooses direct work or bounded delegation by total team effort, while
@@ -60,7 +58,7 @@ The remaining skills protect the workflow around that authority chain:
   batches independent tool calls, and routes review from consequence and verifiability.
 - `multi-agent-vcs` protects disjoint ownership and exact-path Git commits when multiple agents
   share one working tree, excluding unrelated staged and unstaged work.
-- `agent-environment-health` protects workflows by bounding and safely reclaiming agent-owned
+- `agent-workspace` protects workflows by bounding and safely reclaiming agent-owned
   temporary data, processes, listeners, locks, and session changes. Temporary execution artifacts
   default to `.aipm/tasks/<name>/`, with run inputs and results retained until their last consumer
   finishes, then cleaned up or preserved in a durable location. It applies equally to
@@ -97,26 +95,16 @@ AIPM also includes focused authority and ecosystem skills:
 2. Ask the AI to update the architecture. This usually means system design docs and affected package docs.
 3. Declare the applicable engineering-rigor contract in the affected authoritative design docs.
 4. Review the docs.
-5. For longer work, sequence it in `doc/backlog.md`. Plan the current phase in `doc/plan.md`.
-6. Ask the AI to start implementation.
-
-Each phase still receives completion review. Independent or adversarial review is required only
-when the effective rigor contract, another authority, or the phase acceptance plan requires it,
-or when material consequences and gaps in objective evidence justify it. Weak verification alone
-does not require independent review of low-consequence work, and failures explicitly permitted
-by the contract do not block completion.
-
-By default, AIPM-style work stops after each planned phase for review, thread compaction, or both. Automated compaction between phases needs agent support; [Beryl](https://github.com/berylorg/beryl/) supports this model, though it is not 1.0 yet.
+5. Add a short title to the backlog. Sequence it when delivery order is known.
+6. Implement and verify the outcome under its effective rigor contract. Obtain any
+   required review and demonstration acceptance before checking the item.
 
 ### Architectural Rework
 
-1. Define what is being replaced.
-2. Ask the AI to plan the rework.
-3. Review the cutover record in `doc/rework/<name>/REWORK.md` and the target design.
-4. Select ready work from `doc/backlog.md` and plan the current phase in `doc/plan.md`.
-5. Ask the AI to start implementation.
-
-The rework skill pushes the agent away from quietly adapting old code. Obsolete docs and source are archived, target-state docs stay authoritative, and incomplete cutover gaps remain visible.
+1. Define the replacement boundary and review the target design.
+2. Choose removal first, independent construction or direct changes in place.
+3. Record temporary constraints in `doc/rework/<name>.md`. Use the ordinary delivery workflow.
+4. Verify cutover and remove the record. Version control preserves superseded material.
 
 ### Onboarding An Existing Project
 

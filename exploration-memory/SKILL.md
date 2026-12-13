@@ -61,7 +61,7 @@ Keep notes short, high-signal, and limited to the investigation actually perform
 Memory notes must not include:
 
 - Workspace design decisions owned by design docs.
-- Implementation sequencing owned by `doc/plan.md`.
+- Work sequencing and progress managed by `implementation-planning`.
 - Environment-specific facts that belong in `ENV.md`.
 - Secrets, tokens, private operator data, or machine-local paths outside the workspace.
 - Broad summaries of unused parts of a dependency, repository, paper, or topic.

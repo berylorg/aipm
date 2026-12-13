@@ -1,9 +1,9 @@
 ---
-name: agent-environment-health
-description: Bound and reclaim agent-created files, processes, caches, logs, locks, and session changes throughout tasks and handoffs. Use for temporary resources in any domain; exclude general administration and resources of uncertain ownership.
+name: agent-workspace
+description: Centralize temporary task files, organize execution artifacts and manage agent-owned processes, caches, locks, storage and cleanup. Use across project domains and handoffs.
 ---
 
-# Agent Environment Health
+# Agent Workspace
 
 ## Invariant
 
@@ -32,12 +32,14 @@ task-owned cleanup target.
 
 ## Task Execution Artifacts
 
-Unless the project declares another location, keep temporary execution inputs, outputs, logs,
-and artifacts under `.aipm/tasks/<name>/`. A task is a bounded work item with a completion or
-acceptance boundary, not an entire conversation or a new directory for every command. Choose a
-descriptive name that distinguishes concurrent work. Create the directory only when files are needed.
+Centralize temporary execution inputs, outputs, logs and artifacts under `.aipm/tasks/<name>/`
+unless the project explicitly designates another root. Avoid scattered scratch directories.
+A task is a bounded work item with a completion or acceptance boundary. Use one safe
+directory name supplied by the calling workflow or choose a descriptive name that
+distinguishes concurrent work. Create it only when files are needed.
 
-Use separate run directories when verification repeats or relevant inputs change:
+Use separate run directories when comparing runs or retaining distinct evidence.
+Simple tasks can use files directly under their task directory.
 
 ```text
 .aipm/tasks/<name>/

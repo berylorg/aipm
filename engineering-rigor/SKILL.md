@@ -83,7 +83,7 @@ tools as production applications; relevant parent guarantees still apply to thei
 ## Implementation And Review
 
 Derive defensive coding, failure handling, verification breadth, and review method from the
-effective rigor contract. Do not restate that contract in `doc/plan.md`; translate it into concrete
+effective rigor contract. Translate the contract into concrete
 tasks and acceptance evidence.
 
 Distinguish evidence strength from runtime machinery: strong focused tests can justify a small
@@ -109,7 +109,7 @@ integration evidence or an explicitly required acceptance check.
 
 Make reuse assessable without rereading the full investigation: identify the earlier result,
 relevant input identities and assumptions, and guarantees it covers. Use task/run manifests when
-needed under `agent-environment-health`; do not require one for every low-impact check. Correction
+needed under `agent-workspace`; do not require one for every low-impact check. Correction
 reviews receive the changed inputs and affected guarantees plus references to still-qualified
 evidence. Broaden verification or review only when changed interactions, invalidated assumptions,
 failures, unresolved concerns, or explicit acceptance requirements justify it.
