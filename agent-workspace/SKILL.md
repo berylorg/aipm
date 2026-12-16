@@ -66,9 +66,9 @@ retrieval can replace duplicate discussion recaps, but cannot recover artifact c
 entered the conversation. Read only the needed manifest fields or log excerpts into model context.
 
 Retain runs until their last acceptance, review, diagnosis, or recovery consumer is finished; a
-pause or handoff may still need them. Then preserve lasting decisions, reusable findings, and
-failure lessons in the project's established authorities, retain any explicitly required durable
-outputs, and clean up the exact owned task directory. Replace active references to deleted runs
+pause or handoff may still need them. Preserve lasting requirements with their owners, expensive
+investigations in exploration memory and consequential failed approaches in checkpoint
+history. Retain required durable outputs and clean up the exact owned task directory. Replace active references to deleted runs
 with the retained outcome or durable location. Directory placement alone does not prove ownership
 or authorize cleanup of sibling tasks.
 

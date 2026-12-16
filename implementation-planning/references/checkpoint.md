@@ -43,11 +43,12 @@ and review the final meaningful contents. Commit that version to Git if needed. 
 from the repository root that both commands succeed for the actual note path.
 
 ```sh
-git cat-file -e HEAD:doc/checkpoints/<id>.md
-git diff --quiet HEAD -- doc/checkpoints/<id>.md
+git cat-file -e "HEAD:doc/checkpoints/<id>.md"
+git diff --quiet HEAD -- "doc/checkpoints/<id>.md"
+git diff --cached --quiet HEAD -- "doc/checkpoints/<id>.md"
 ```
 
-Check for staged changes separately and respect ownership. Delete the unchanged note in
+Resolve any staged divergence and respect ownership. Delete the unchanged note in
 a subsequent commit, normally with the backlog update. Follow `multi-agent-vcs` for scoped
 commits. Never automatically squash history. If a required commit is unavailable or
 unauthorized, keep the note and report pending cleanup. No note means no archival commit.

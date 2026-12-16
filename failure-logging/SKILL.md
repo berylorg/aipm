@@ -13,8 +13,8 @@ Search by subsystem, API, diagnostic and synonyms. Include former failure paths 
 
 ```sh
 git log -i -G 'Fjall|atomic write batch' -- doc/checkpoints/ doc/failures/
-git log -p -- doc/checkpoints/<id>.md
-git show <deletion-commit>^:doc/checkpoints/<id>.md
+git log -p -- "doc/checkpoints/<id>.md"
+git show "<deletion-commit>^:doc/checkpoints/<id>.md"
 ```
 
 Read the relevant revision, including earlier edits if necessary. Check findings against
