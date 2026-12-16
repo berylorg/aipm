@@ -1,13 +1,15 @@
 ---
 name: feature-design-docs
-description: Maintain authoritative feature docs for user-visible workflows, UI interactions and states (including disabled and error states), acceptance, rigor, supplements, and mockups. Use system-design-docs for shared internal architecture.
+description: Maintain authoritative feature docs for user-visible workflows, UI interactions and states (including disabled and error states), rigor, supplements, and mockups. Use system-design-docs for shared internal architecture.
 ---
 
 # Feature Design Docs
 
 ## Core Rule
 
-Use `doc/features/<feature>/design.md` as the default feature design entry point. A feature design doc is authoritative for one coherent product feature's user-visible behavior, UI contract, visible state, disabled and error states, and product-level acceptance rules.
+Use `doc/features/<feature>/design.md` as the entry point for one coherent feature.
+Define what users can observe and under which conditions, including interactions,
+visible state, disabled actions and failures.
 
 Feature docs may name the systems or packages that implement the feature, but they must not define internal cross-package architecture, storage models, provider/backend mechanics, lifecycle state machines, or package-private implementation details.
 
@@ -22,7 +24,8 @@ Use this design structure:
 3. Second mandatory section: `# Decisions`.
 4. Third mandatory section: `# Engineering Rigor`.
 
-State goals as what product problem the feature solves, not how. Put only target-state decisions under `# Decisions`. Exclude implementation steps, migration steps, status notes, current-state excuses, process reminders, and historical commentary.
+State the product problem in the goals. Apply the design structure rules in
+`project-doc-authority` to feature decisions.
 
 In `# Engineering Rigor`, select the feature scope's versioned rigor profile and modifiers using
 the `engineering-rigor` skill. Put user-visible consequence, recovery, trust, and exposure

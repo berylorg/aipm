@@ -26,8 +26,8 @@ system contract without duplicating its action matrices, schemas, dataflow, or l
 ## Required Structure
 
 Require `# Goals`, optional `## Non-goals`, `# Decisions`, then `# Engineering Rigor`.
-Goals state the internal problem and architectural outcome. Keep temporary plans, migration steps
-and status, and implementation diaries out of system docs. Decisions contain target state only.
+State the internal problem and architectural outcome in the goals. Apply the
+design structure rules in `project-doc-authority` to system decisions.
 
 Use `engineering-rigor` to select the system's versioned profile/modifiers. Add shared technical
 trust boundaries, operating envelopes, blast radii, and consequences only where catalog identifiers
@@ -36,10 +36,8 @@ are insufficient; do not duplicate profile definitions or participating packages
 ## Architecture Readiness
 
 Before scheduling a system slice, apply `project-doc-authority`'s architecture-readiness review.
-Resolve material choices about ownership, participant responsibilities, observable behavior, state
-transitions, lifecycle, dataflow, consistency, failure and recovery, operating limits, and observable
-acceptance evidence in the owning feature, system, or package docs. Do not defer them to work
-records, tests, or source. Private mechanics may stay open when they preserve the boundary and evidence.
+Define the shared internal guarantees that participating components must uphold.
+Leave user-observable requirements with the owning feature.
 
 ## Placement
 

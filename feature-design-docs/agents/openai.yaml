@@ -1,4 +1,4 @@
 interface:
   display_name: "Feature Design Docs"
   short_description: "Create doc/features feature design docs."
-  default_prompt: "Use $feature-design-docs to create or update doc/features/<feature>/design.md with user-visible behavior, acceptance rules, and its required engineering-rigor declaration."
+  default_prompt: "Use $feature-design-docs to create or update doc/features/<feature>/design.md with user-visible requirements and the required engineering-rigor declaration."

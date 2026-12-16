@@ -15,7 +15,7 @@ For package-manager or build-system-resolved dependencies, use the registry or r
 - `doc/memory/npm/<package>/<version>/<investigation-slug>.md`
 - `doc/memory/maven-central/<group-id>/<artifact-id>/<version>/<investigation-slug>.md`
 
-For public VCS repositories, use a generic host and repository path shape:
+For external public VCS repositories, use a generic host and repository path shape:
 
 - `doc/memory/<vcs-host>/<repository-path...>/commit/<full-commit-sha>/<investigation-slug>.md`
 
@@ -26,7 +26,7 @@ Examples:
 - `doc/memory/github.com/owner/repo/commit/0123456789abcdef0123456789abcdef01234567/plugin-lifecycle.md`
 - `doc/memory/gitlab.com/group/subgroup/repo/commit/0123456789abcdef0123456789abcdef01234567/config-parser.md`
 
-For topic research that is not anchored to one package, repository, or registry artifact, use:
+For project investigations, including benchmarks against external systems, and topics without a single external source authority, use this path.
 
 - `doc/memory/topic/<topic-slug>/<investigation-slug>.md`
 
@@ -56,10 +56,12 @@ Optional sections such as `# Scope`, `# Commands`, `# Local Use Sites`, `# Open 
 
 ## Source Fields
 
-For papers, standards, specifications, official documentation, or topic research, record title, authors or owner, URL or DOI, publication venue or source owner, publication/version date when available, access date when relevant, and why the source was useful or not useful.
+For project investigations, identify the tested revision or build, relevant uncommitted changes and workspace-relative source locations. For experiments, include the workload, conditions and method needed to interpret or repeat the result. State any limits on reproducibility.
+
+For papers, standards, specifications, official documentation, or external topic research, record title, authors or owner, URL or DOI, publication venue or source owner, publication/version date when available, access date when relevant, and why the source was useful or not useful.
 
 For registry or build-system dependencies, record the package authority, package name, exact resolved version, enabled options or feature flags, relevant target platform or build variant, lockfile or manifest source, commands used to verify resolution, and local use sites inspected. If upstream source repositories or generated API docs were consulted, record their exact repository URL, commit, tag, branch, directories, and files.
 
-For VCS repositories, record canonical remote URL, requested ref if any, full resolved commit SHA, directories and files inspected, relevant commands, and access date. Branch or tag names alone are not stable source identities.
+For external VCS repositories, record canonical remote URL, requested ref if any, full resolved commit SHA, directories and files inspected, relevant commands, and access date. Branch or tag names alone are not stable source identities.
 
 Do not list broad sources such as "the docs" or "the repository" without exact URLs, versions, commits, directories, files, or sections.

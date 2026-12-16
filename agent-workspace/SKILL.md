@@ -17,6 +17,8 @@ software build.
 
 ## Classify Before Creating
 
+For durable documentation, apply the placement and approval rules in `project-doc-authority`.
+
 Before creating a material resource, classify it as one of these:
 
 - **Durable:** A required project artifact, evidence with a retention requirement, or user-requested

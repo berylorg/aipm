@@ -1,4 +1,4 @@
 interface:
   display_name: "Exploration Memory"
-  short_description: "Preserve expensive third-party investigation notes."
-  default_prompt: "Use this skill when expensive investigation of external sources, registries, repositories, dependencies, papers, standards, or research topics should be preserved under doc/memory for reuse."
+  short_description: "Preserve reusable project and external research findings."
+  default_prompt: "Use $exploration-memory to find or preserve reusable findings from costly project investigations, experiments or external research."

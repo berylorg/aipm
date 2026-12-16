@@ -43,14 +43,16 @@ required combined acceptance checks.
 
 The remaining skills protect the workflow around that authority chain:
 
-- `implementation-planning` owns the one-line checkpoint inventory in `doc/backlog.md`.
+- `implementation-planning` owns the checkpoint inventory in `doc/backlog.md`.
+  Each checkpoint is accepted as a unit. Optional unnumbered work items
+  under it show progress.
   Sequenced work follows document order. Unsequenced ideas await prioritization.
   Use `doc/checkpoints/<id>.md` only for working context worth saving, then remove
-  it on acceptance. Each checkpoint delivers one verifiable outcome.
+  it on acceptance.
 - `demo` plans focused demonstrations and records explicit operator acceptance.
 - `architectural-rework` governs replacement and cutover in `doc/rework/<name>.md`.
   It hands work management to `implementation-planning`.
-- `exploration-memory` caches third-party source, documentation, paper, and research investigations under `doc/memory/`.
+- `exploration-memory` preserves reusable findings from costly project investigations and external research under `doc/memory/`.
 - `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
 - `subagent-orchestration` chooses direct work or bounded delegation by total team effort, while
   keeping authority, lifecycle cleanup, final judgment, and integration with the main agent.

@@ -1,6 +1,6 @@
 ---
 name: project-doc-authority
-description: Resolve documentation ownership, design structure, architecture readiness, and conflicts across project documents.
+description: Use when deciding where to keep project documentation or proposing new durable records. Resolve ownership, design structure, architecture readiness and conflicts.
 ---
 
 # Project Doc Authority
@@ -22,6 +22,19 @@ Keep design focused on the intended product, system and package contracts.
 Exclude work progress, task lists, historical results and temporary transition details.
 
 Exploration memory and failure notes support reasoning but never override design authority.
+
+## Durable documentation
+
+Use the documentation categories and locations authorized by the project or its
+skills. Routine additions within their declared scope need no further approval.
+
+Before introducing a new durable category, storage location or authority, explain
+what needs to persist, why existing locations are unsuitable and what you propose.
+Wait for explicit Operator approval. This includes non-authoritative records and
+creating or expanding standing agent instructions such as `AGENTS.md`. Recognizing
+an instruction file as authoritative does not authorize writing it.
+Do not bypass approval with a standalone file, an unrelated category or permanent
+use of temporary storage.
 
 ## Default Vocabulary
 
@@ -55,7 +68,15 @@ Every authoritative `design.md` governed by this taxonomy has:
 3. `# Decisions` second.
 4. `# Engineering Rigor` third.
 
-State goals as the high-level problem the authority solves: what, not how. Put only target-state design decisions under `# Decisions`; exclude migration or transition steps, history, current-state excuses, and implementation diaries.
+State the problem under `# Goals`. Reserve `# Decisions` for enduring requirements
+and architectural choices that constrain valid implementations. Include conditions
+that affect what must hold. Leave private mechanics open when alternatives preserve
+the contract.
+
+Keep implementation and migration steps, progress, history and temporary limitations
+out of target design. Exclude verification plans, procedures, test instrumentation
+and results. Express any additional required outcome in its owning contract.
+Do not duplicate requirements as acceptance criteria.
 
 Use `# Engineering Rigor` to select the versioned rigor profile and modifiers governing the doc's
 scope. Apply the `engineering-rigor` skill for its declaration format, catalog, composition, and
@@ -64,10 +85,10 @@ the owning design entry point or a normative supplement linked from it.
 
 ## Authority Decomposition
 
-Treat document size as a signal to review whether an authority can be read selectively, not as a
-split threshold or a reason to weaken its contract. Keep decisions together when the same task or
-consumer normally needs them together. Keep each authoritative entry point responsible for routing
-to bounded supplements and for shared rules that must not be redefined by one supplement.
+Group related decisions under descriptive headings that readers can locate by task or
+responsibility. Improve section boundaries before splitting a document. Size alone never
+justifies splitting or weakening a contract. Keep decisions together when the same consumer
+normally needs them together. Entry points own shared rules and route readers to supplements.
 
 Before splitting, merging, substantially pruning, or reviewing the decomposition of an
 authoritative design entry point or its normative supplements, read [Authority Decomposition
@@ -76,7 +97,7 @@ contract-preservation, co-reading, entry-routing, pruning, and selective-read va
 
 ## Feature Docs
 
-It may define product behavior, UI contracts, user-visible state, visible async and failure behavior, disabled states, acceptance rules, and which systems or packages implement the feature.
+It may define product behavior, UI contracts, user-visible states, disabled and failure behavior, and which systems or packages implement the feature.
 
 It must not define internal cross-package architecture, storage models, provider or backend mechanics, lifecycle state machines, or package-private details.
 
@@ -116,10 +137,13 @@ Do not duplicate shared rules in child docs unless needed to define child-owned 
 
 ## Architecture Readiness
 
-Before implementing a change, review the applicable
-authority chain for the slice being planned. The architecture is ready when every unresolved choice
-whose alternatives would materially change the implementation boundary or its acceptance evidence
-has been decided in the document that owns that fact.
+Trace each affected responsibility to its owner. Follow references and search for
+adjacent owners even when the starting document has no link. For an interaction,
+check both the owner of the behavior and the owner of the surface or service that
+delivers it. Check those sources before concluding that a decision is missing.
+
+The architecture is ready when the owning documents settle every choice that
+materially affects required behavior or architectural boundaries.
 
 Check the following dimensions when they are relevant to the slice:
 
@@ -127,13 +151,10 @@ Check the following dimensions when they are relevant to the slice:
 - identities, state transitions, lifecycle, dataflow, concurrency, and consistency;
 - failure, cancellation, retry, recovery, and partial-publication behavior;
 - supported resource, performance, security, privacy, and operating limits;
-- observable outcomes, verification seams, and evidence needed to distinguish success from an
-  invalid implementation.
+- observable outcomes precise enough to distinguish a valid implementation from a violation.
 
-Do not require a design doc to choose implementation-private mechanics when every reasonable choice
-would satisfy the same authoritative contract and acceptance boundary. Conversely, do not treat a
-named component, task title, test name, mockup, or source shape as a design decision when the
-controlling behavior or ownership remains unstated.
+Do not infer a design decision from a component name, task title, test, mockup or
+source layout when the controlling behavior or ownership remains unstated.
 
 If a material choice is missing, contradictory, or recorded only outside design authority,
 stop implementation planning for that slice
@@ -144,10 +165,11 @@ needed for that update, but it does not authorize implementation against an unre
 
 Before implementing in a workspace project or changing child docs, consult relevant feature, system, package, and project-declared parent or root authority docs. This is a workflow rule; do not add reminders such as "consult parent design" or "inherits parent contract" to design docs unless the operator explicitly asks for that wording.
 
-Reuse established authority readings while unchanged. On continuation, inspect changed requirements
-and unresolved questions rather than rereading the entire authority chain. Consult exact source
-when retained context is insufficient for a consequential decision; selective reading must still
-include applicable parent guarantees.
+For large documents, inspect headings and routing first. Read the relevant sections,
+shared rules and applicable parent guarantees. Follow references only as far as the
+affected responsibilities require. A link alone never requires a full read or recursive
+traversal. Reuse unchanged findings and revisit exact sources when requirements change
+or retained context leaves a consequential question open.
 
 ## Conflict Handling
 

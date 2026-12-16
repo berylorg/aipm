@@ -28,6 +28,15 @@ GUI implementation and review must conform to these authoritative contracts:
 Use only the listed project-local paths for new widget specs and contracts. Update GUI authority
 before implementing uncovered behavior, layout, slots, or reusable semantics.
 
+Before implementing a GUI interaction, trace it from the owning feature to its
+window and slot. Read the host feature's composition rules and the applicable
+widget contracts. Identify required controls, including any absent from the
+current UI, and decide which widgets to reuse or extend.
+
+Check the proposed layout against placement, grouping, order and visibility in
+each affected state. Verify navigation, keyboard access, overflow and unavailable
+states where applicable. Keep staged implementations within these constraints.
+
 ## Workflow
 
 1. Read project documentation authority before changing GUI docs.

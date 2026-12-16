@@ -83,8 +83,8 @@ tools as production applications; relevant parent guarantees still apply to thei
 ## Implementation And Review
 
 Derive defensive coding, failure handling, verification breadth, and review method from the
-effective rigor contract. Translate the contract into concrete
-tasks and acceptance evidence.
+effective rigor contract. Use it to judge the depth of verification and the
+strength of evidence needed. Follow `implementation-planning` for verification plans.
 
 Distinguish evidence strength from runtime machinery: strong focused tests can justify a small
 implementation. For low-consequence work under contracts that permit it, ordinary errors and

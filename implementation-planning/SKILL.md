@@ -5,54 +5,69 @@ description: Organize known work, prioritize checkpoints, and plan, resume, veri
 
 # Implementation planning
 
-A checkpoint is one independently verifiable piece of product behavior or internal
-functionality. It is the boundary for integrated testing, review, polishing and any
-Operator acceptance. Size it around what can be accepted together. Session length,
-helper functions and commits do not determine the boundary.
+A checkpoint is the unit of acceptance. Group related work that can be
+tested, reviewed and accepted together. Optional unnumbered work items
+show progress within a checkpoint.
 
 ## Select work
 
 Use [backlog conventions](references/backlog.md) when selecting or changing work.
 Honor the Operator's assignment first. On continuation, resume the assigned work
-before selecting new work. Otherwise take the first open sequenced item. Check
-for [working notes](references/checkpoint.md) for that ID, including findings
-left before implementation began. Check related notes for shared acceptance or dependencies
-when selecting one item out of order. A missing note says nothing about readiness.
+before selecting new work. Otherwise start with the first unchecked checkpoint under
+Sequenced. Read its [working notes](references/checkpoint.md) and any related
+notes for dependencies or shared acceptance. A missing note says nothing about
+readiness.
+
+Within a checkpoint with work items, resume the first unchecked work item.
+When all are checked, resume checkpoint verification and acceptance.
+Keep the first unchecked row at each level actionable. Correct stale ordering when selecting
+work, whenever blockers or acceptance arrangements change, and before handoff.
+If all remaining sequenced work is blocked, report what would unblock it.
+Reordering never expands the assignment.
 
 ## Establish readiness
 
-Read the relevant design authority and any temporary constraints supplied by the
-originating workflow. Apply the architecture-readiness review in `project-doc-authority`
-and resolve the effective `engineering-rigor` contract. Identify the actual consumer,
-observable outcome and acceptance requirements. Determine whether an observable
-change merits a demonstration under `demo`. Respect tests-only assignments.
+Before coding each logical piece of work, including work discovered within a checkpoint,
+identify the consumer and the behavior being introduced, changed, reused or replaced.
+Respect tests-only assignments and temporary constraints from the originating workflow.
 
-Resolve material choices about ownership, dataflow, interfaces, failure, recovery
-and limits in the owning design before implementing the affected behavior.
-Investigations may establish facts without authorizing a design. Private choices
-are fine when all alternatives preserve the contract. If a required step cannot
-work, report the issue and a proposed correction. Honor applicable allowances
-for adjustments. Never introduce an unapproved workaround.
+1. Use `project-doc-authority` to find the governing specifications and check architecture
+   readiness. Apply `gui` to graphical changes and resolve the `engineering-rigor` contract.
+2. Derive verification from the governing requirements before choosing an approach.
+   Use `demo` for outcomes that warrant a walkthrough.
+3. Check each material requirement against the proposed work, verified existing
+   behavior or explicitly planned work. Resolve gaps before coding. Deferring work
+   never permits a conflicting implementation.
+
+If a required step cannot work, report the issue and a proposed correction.
+Honor applicable allowances for adjustments. Never introduce an unapproved workaround.
 
 ## Implement and resume
 
-Decompose only as useful. Keep supporting work inside the checkpoint. Split out
-independently acceptable new outcomes and confirm ordering if intent is unclear.
+When a single row hides meaningful progress, add work items directly to the
+backlog. Maintain them as work emerges, is verified or changes order. Sync
+them before handoff. Keep routine implementation steps off the list.
+Create a separate checkpoint when an outcome needs independent scheduling
+or acceptance. Confirm ordering if intent is unclear.
 Use focused checks during development. Do not require a separate acceptance cycle
-or a working intermediate product for each task. Reassess readiness when findings
-change the design or scope.
+or a working intermediate product for each task. Recheck the affected requirements
+when responsibilities, scope or the proposed approach change.
 
-Maintain optional working notes only when they help another session act correctly.
+Verification plans are temporary. Keep scenarios, edge cases, instrumentation needs
+and manual checks in the optional checkpoint note when useful across work items
+or sessions. Preserve repeatable checks in test or benchmark code.
 For temporary execution files follow `agent-workspace`. Prefer the checkpoint ID
 as the task name when practical and unambiguous. Keep concurrent work distinct.
 
 ## Accept and close
 
-1. Exercise the complete outcome through its intended consumer. Cover interactions,
-   edge cases and failure behavior under the applicable rigor contract. Reuse valid
-   evidence. Obtain independent or adversarial review wherever required. Address
-   material findings and recheck affected guarantees. Do not block on optional hardening.
-2. Complete required demos and obtain explicit acceptance. Keep every item covered
+1. Check the delivered outcome against the governing specifications. Look for omissions
+   and substitutions even where the plan and tests agree. Exercise the intended consumer,
+   interactions, edge cases and failures. Reuse valid evidence. Obtain required independent
+   or adversarial review and ask reviewers to identify missed requirements directly from
+   the specifications. Resolve material findings and recheck affected guarantees. Keep
+   optional hardening separate.
+2. Complete required demos and obtain explicit acceptance. Keep every checkpoint covered
    by a shared walkthrough open until its acceptance. Preserve unresolved blockers
    in working notes before a handoff.
 3. Put lasting decisions in their owning design documents. Preserve required evidence,
