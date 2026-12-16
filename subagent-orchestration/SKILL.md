@@ -13,6 +13,10 @@ Only the persistent root orchestrator may call `spawn_agent`. A spawned subagent
 
 Delegating transfers execution responsibility, never authority. The main thread validates decision-relevant evidence and integrates the result. Before routing implementation, verification, or review, resolve the effective engineering-rigor contract from applicable design authorities. It determines required review and evidence, never a rigor-profile-to-model mapping. Apply `engineering-rigor` rules for inheritance and missing declarations; resolve any remaining material acceptance choice before routing.
 
+Supply relevant checkpoint decisions, existing implementation, historical findings and durable
+constraints to workers. Review against product requirements and effective rigor. Do not require
+permanent documentation for implementation choices that pass readiness.
+
 ## Direct Work or Delegation
 
 Keep a cohesive routine work unit on the main thread when direct execution has lower total cost and does not compromise required independence. Delegate when one or more of these benefits outweigh packet, handoff, and validation overhead:
@@ -26,7 +30,7 @@ Do not delegate a microtask merely to use a cheaper route. Do not delegate when 
 Use one investigation owner for a question. The root performs targeted validation of that owner's cited evidence and changed inputs rather than duplicating the investigation. Give concurrent workers disjoint files, artifacts, subjects, or package boundaries. Reuse the same worker for corrections within its work unit; use a fresh context when independence is required.
 
 Keep authority and final integration with the root. The root writes shared artifacts such as
-plans, design docs, memory topics, and failure records, or assigns one writer at a time.
+plans, design docs, memory topics, and checkpoint decisions, or assigns one writer at a time.
 Concurrent writes require disjoint paths. Workers report unassigned shared changes to the root.
 
 ## Model and Reasoning Routing

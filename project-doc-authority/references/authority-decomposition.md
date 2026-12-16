@@ -42,8 +42,7 @@ distinct.
 
 ## Entry Point And Supplements
 
-The normal `design.md` remains the authoritative entry point and retains its required `# Goals`,
-`# Decisions`, and `# Engineering Rigor` structure. It must:
+When supplements exist, keep a design entry point with the structure appropriate to its scope. It must:
 
 - state the scope's shared and cross-supplement rules;
 - link every authoritative supplement and state its bounded semantic role;
@@ -72,7 +71,7 @@ After decomposition:
 4. Walk representative real task or consumer routes from the entry point and confirm that each can
    read the complete applicable contract without opening unrelated supplements.
 5. Confirm that a reader who opens only the entry point can still identify the scope, shared rules,
-   applicable rigor declaration, and where each bounded contract lives.
+   applicable rigor source, and where each bounded contract lives.
 
 Use exact filesystem inspection and direct authoritative reads for these structural checks.
 Semantic retrieval may help when a real task has an uncertain route, but synthetic known-answer

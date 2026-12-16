@@ -27,9 +27,9 @@ AIPM treats documentation as an authority chain.
 
 `feature-design-docs` establishes feature specs for user-visible product behavior. Feature docs describe workflows, visible states, errors, and acceptance rules. They do not descend into technical architecture.
 
-`system-design-docs` establishes system specs for cross-feature and cross-package architecture. System docs explain how workspace projects fit together in service of the feature docs, without owning the private implementation of each package.
+`system-design-docs` preserves enduring shared constraints and rationale that implementation cannot convey.
 
-`workspace-package-policy` establishes package-level specs for each workspace project. These docs define the package's public contract, non-negotiable decisions, responsibilities, and boundaries.
+`workspace-package-policy` applies the same test to local boundary contracts. Both document types are optional. Code and tests describe the implemented architecture.
 
 `project-doc-authority` keeps those layers ordered. It tells the agent where a decision belongs and forces contradictions to be resolved in the right authority layer before implementation depends on them.
 
@@ -48,12 +48,12 @@ The remaining skills protect the workflow around that authority chain:
   under it show progress.
   Sequenced work follows document order. Unsequenced ideas await prioritization.
   Use `doc/checkpoints/<id>.md` only for working context worth saving, then remove
-  it on acceptance.
+  it after acceptance in a separate commit. Verify the final note is committed first. Never squash automatically.
 - `demo` plans focused demonstrations and records explicit operator acceptance.
 - `architectural-rework` governs replacement and cutover in `doc/rework/<name>.md`.
   It hands work management to `implementation-planning`.
 - `exploration-memory` preserves reusable findings from costly project investigations and external research under `doc/memory/`.
-- `failure-logging` records durable root failures under `doc/failures/` without accumulating attempt diaries.
+- `failure-logging` searches historical attempts and records consequential corrections in checkpoint notes.
 - `subagent-orchestration` chooses direct work or bounded delegation by total team effort, while
   keeping authority, lifecycle cleanup, final judgment, and integration with the main agent.
   It defaults settled implementation work to GPT-6.2 Sol at medium effort when delegation is useful,
@@ -94,8 +94,8 @@ AIPM also includes focused authority and ecosystem skills:
 ### New Feature Without Architectural Rework
 
 1. Design the feature with the AI.
-2. Ask the AI to update the architecture. This usually means system design docs and affected package docs.
-3. Declare the applicable engineering-rigor contract in the affected authoritative design docs.
+2. Inspect code and relevant history. Plan the architecture in checkpoint notes when useful.
+3. Resolve rigor and record only durable constraints that future work cannot recover.
 4. Review the docs.
 5. Add a short title to the backlog. Sequence it when delivery order is known.
 6. Implement and verify the outcome under its effective rigor contract. Obtain any
@@ -111,10 +111,10 @@ AIPM also includes focused authority and ecosystem skills:
 ### Onboarding An Existing Project
 
 1. Install the skills into `<project_repo>/.agents/skills/`.
-2. Ask the AI to reverse-engineer the codebase into feature, system, and workspace-project docs.
+2. Ask the AI to identify product requirements, inspect code and surface gaps in enduring intent.
 3. Review and clean up the generated docs.
 
-The generated structure is usually close, but `Non-goals` often need human cleanup because they encode product and architecture judgment.
+Confirm deliberate exclusions with the Operator before treating an absence as a requirement.
 
 ## Use AIPM as a pinned Codex plugin
 

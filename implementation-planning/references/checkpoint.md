@@ -5,6 +5,11 @@ verify, accept or resume that checkpoint. Create the directory on demand. A simp
 checkpoint may never need a file. A future one may already have findings worth saving.
 Keep notes in version control while needed. There is no required template.
 
+A note can hold the entire proposed implementation architecture, responsibility split,
+alternatives and reasons. Revise it as the implementation evolves. Use `failure-logging`
+for consequential corrections. Promote enduring constraints as soon as independently needed.
+Existing requirements govern the plan. Do not copy the final implementation into design.
+
 Write the smallest useful account of what remains true across the whole checkpoint.
 For example, retain a dependency invisible from delivery order, a difficult decision
 still awaiting input, a shared demo agreement, or which interactions still need tests.
@@ -28,5 +33,21 @@ Update the note as facts change, especially before handing off unfinished work.
 Keep shared acceptance instructions with the first unchecked checkpoint in the group.
 When that changes, transfer the instructions and update links from related notes.
 Leave checkpoint-specific progress with its original ID.
-Remove superseded material. Transfer outstanding findings and durable knowledge
-before deleting the note on completion. Never append its contents to the backlog.
+Compact stale working details while retaining significant rejected approaches, evidence
+and reasons. Never append note contents to the backlog.
+
+## Preserve history
+
+Before any deletion, including cancellation or consolidation, transfer outstanding work
+and review the final meaningful contents. Commit that version to Git if needed. Verify
+from the repository root that both commands succeed for the actual note path.
+
+```sh
+git cat-file -e HEAD:doc/checkpoints/<id>.md
+git diff --quiet HEAD -- doc/checkpoints/<id>.md
+```
+
+Check for staged changes separately and respect ownership. Delete the unchanged note in
+a subsequent commit, normally with the backlog update. Follow `multi-agent-vcs` for scoped
+commits. Never automatically squash history. If a required commit is unavailable or
+unauthorized, keep the note and report pending cleanup. No note means no archival commit.

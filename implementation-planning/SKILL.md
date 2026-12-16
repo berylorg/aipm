@@ -33,6 +33,8 @@ Respect tests-only assignments and temporary constraints from the originating wo
 
 1. Use `project-doc-authority` to find the governing specifications and check architecture
    readiness. Apply `gui` to graphical changes and resolve the `engineering-rigor` contract.
+   Inspect the existing implementation and use `failure-logging` for targeted history lookup
+   where earlier attempts matter. Keep proposed architecture in the optional checkpoint note.
 2. Derive verification from the governing requirements before choosing an approach.
    Use `demo` for outcomes that warrant a walkthrough.
 3. Check each material requirement against the proposed work, verified existing
@@ -70,9 +72,10 @@ as the task name when practical and unambiguous. Keep concurrent work distinct.
 2. Complete required demos and obtain explicit acceptance. Keep every checkpoint covered
    by a shared walkthrough open until its acceptance. Preserve unresolved blockers
    in working notes before a handoff.
-3. Put lasting decisions in their owning design documents. Preserve required evidence,
-   reusable findings and still-needed artifacts under their respective owners.
-   Transfer only actionable outstanding information to the work it concerns.
-4. Check the inventory entry and delete its temporary note. Report completion at
+3. Compare the delivered implementation with the note. Preserve only lasting intent that code
+   and tests cannot convey in its owning authority. Keep required evidence, qualifying costly
+   investigations and outstanding work with their owners. Use the [checkpoint history protocol](references/checkpoint.md#preserve-history)
+   before deleting any note. Leave it in place if its final contents are not safely committed.
+4. Check the inventory entry and retire any note in the separate deletion commit. Report completion at
    checkpoint level. Follow the Operator's continuation scope. A completed assignment
    does not authorize unrelated work.

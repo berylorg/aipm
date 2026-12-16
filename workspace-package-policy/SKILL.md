@@ -14,7 +14,7 @@ Use this vocabulary unless a project explicitly declares another one:
 - Aggregating directory: a directory that is not itself a workspace project but contains workspace projects.
 - Module: a language-level implementation module or source file.
 
-Treat each workspace project as an owned boundary. Shared technical contracts between sibling projects belong in the owning system doc, not in one sibling's package docs. User-visible shared behavior belongs in the owning feature doc. Use parent or root design docs only when the project explicitly declares them as authority.
+Treat each workspace project as an owned boundary. Enduring shared constraints that implementation cannot convey between sibling projects belong in the owning system doc, not in one sibling's package docs. User-visible shared behavior belongs in the owning feature doc. Use parent or root design docs only when the project explicitly declares them as authority.
 
 ## Discover The Boundary
 
@@ -22,7 +22,7 @@ Before changing a package or workspace:
 
 1. Read project instructions and root manifests.
 2. Identify workspace projects, subprojects, aggregating directories, generated directories, vendored dependencies, and ignored paths.
-3. Find required package-level `doc/design.md` or API docs.
+3. Find applicable package-level `doc/design.md` or API docs.
 4. Determine whether the change affects one project, sibling projects, shared infrastructure, or root orchestration.
 5. Consult relevant system docs when a technical decision crosses package boundaries, relevant feature docs when user-visible behavior is affected, and parent/root docs only when the project declares them.
 
@@ -42,19 +42,11 @@ project material, or relocate existing artifacts merely to adopt the default.
 
 ## Package-Level Design
 
-When package design docs are required, keep them focused on the package boundary:
-
-- Public purpose and non-goals.
-- Inputs, outputs, supported states, and error behavior.
-- Public APIs, commands, schemas, extension points, or callbacks.
-- Dependencies the package consumes and assumptions about their public contracts.
-- Invariants the package guarantees to callers.
-
-Use the required top-level structure `# Goals`, optional `## Non-goals`, `# Decisions`, then
-`# Engineering Rigor`. In `# Engineering Rigor`, select the workspace project's versioned profile
-and modifiers through the `engineering-rigor` skill. Keep package-local valid-input, operating-
-envelope, failure-consequence, and public-boundary rigor requirements here; do not duplicate shared
-feature or system requirements.
+Package design docs are optional. Preserve only lasting local obligations and consequential
+rationale that code, tests and other authorities cannot reliably convey. A compatibility promise
+may qualify where a list of exported types would duplicate code. Omit empty templates.
+Use `engineering-rigor` to resolve coverage and declare only distinct local requirements.
+Required API documentation and executable checks remain applicable.
 
 Do not define internal policy for dependencies or behavior policy for consumers unless the package boundary owns that contract.
 

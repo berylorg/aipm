@@ -31,3 +31,9 @@ Include both source and destination paths for renames. Reinspect scoped diffs im
 Never use bare `git commit`, `git commit -a`, `git commit --amend`, `git add .`, or `git add -A`. While agents share the checkout, do not run repository-wide `reset`, `restore`, `checkout`, `switch`, `stash`, `clean`, `merge`, `rebase`, `cherry-pick`, `revert`, or `pull`.
 
 On an index-lock or moved-ref failure, never remove locks or repair state. Reinspect owned paths and retry; stop if the repository is mid-operation or ownership is uncertain.
+
+## Preserve history
+
+Never automatically squash commits or use squash merges, including in single-agent work.
+Only the Operator may squash manually. Keep the final checkpoint note reachable before its
+separate deletion commit as specified in [checkpoint history](../implementation-planning/references/checkpoint.md#preserve-history).

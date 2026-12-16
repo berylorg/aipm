@@ -1,61 +1,25 @@
 ---
 name: system-design-docs
-description: Create and maintain system design docs for internal architecture and rigor shared across features or packages. Use doc/systems for ownership, lifecycle, dataflow, storage, integration, and shared technical guarantees; use feature docs for product behavior.
+description: Preserve enduring architectural constraints and rationale across features or packages when code and tests cannot reliably convey the intent.
 ---
 
-# System Design Docs
+# System design docs
 
-## Core Rule
+Apply [contract placement](../project-doc-authority/SKILL.md#contract-placement).
+Use `doc/systems/<system>/design.md` only for consequential intent that outlives the work,
+has no single package owner and cannot reliably be recovered from implementation, tests or
+other authority. Keep product requirements in feature docs. Keep implementation plans in
+checkpoint notes. A system can exist without a document.
 
-Use `doc/systems/<system>/design.md` for internal cross-feature or cross-package architecture that
-neither user-visible feature behavior nor one package owns. Follow `project-doc-authority`'s
-taxonomy and reconcile any project-declared alternative before treating this default as authority.
+State what future changes must preserve, when it applies and why a plausible alternative is
+excluded if that affects future decisions. For example, an intentional prohibition on a second
+writer may matter even when the code has only one writer. Omit call graphs, inventories,
+algorithms and history that add no lasting constraint. Use only useful headings.
 
-Systems own shared responsibilities, concepts/identities, state/lifecycle/consistency, storage,
-projections/caches/invalidation, event ingestion/streaming, retry/cancellation/recovery/partial
-failure, backend/provider/tool/protocol integration, and security/privacy/resource/performance
-guarantees. Feature docs own visible product contracts. Package docs own local public boundaries
-and private mechanics.
+Check affected features, existing implementation, package contracts and declared project rules.
+Resolve effective rigor with `engineering-rigor`. Declare distinct shared guarantees here when
+needed. Publish a decision once another workstream depends on it. Link consumers without
+duplicating rules. Update any required catalog and reconcile affected delivery work.
 
-System docs satisfy feature-owned behavior and project-declared authority. They outrank package
-docs for shared technical invariants. Package docs govern private details that preserve shared contracts.
-Move misplaced product behavior to feature docs and shared architecture out of feature/package
-docs, or ask the operator to confirm a documentation-policy change. Consumers may name/link the
-system contract without duplicating its action matrices, schemas, dataflow, or lifecycle policy.
-
-## Required Structure
-
-Require `# Goals`, optional `## Non-goals`, `# Decisions`, then `# Engineering Rigor`.
-State the internal problem and architectural outcome in the goals. Apply the
-design structure rules in `project-doc-authority` to system decisions.
-
-Use `engineering-rigor` to select the system's versioned profile/modifiers. Add shared technical
-trust boundaries, operating envelopes, blast radii, and consequences only where catalog identifiers
-are insufficient; do not duplicate profile definitions or participating packages' local declarations.
-
-## Architecture Readiness
-
-Before scheduling a system slice, apply `project-doc-authority`'s architecture-readiness review.
-Define the shared internal guarantees that participating components must uphold.
-Leave user-observable requirements with the owning feature.
-
-## Placement
-
-Use lowercase hyphenated names for stable internal boundaries, such as `conversation-history` or
-`backend-runtime`. Keep supplements under the system directory only when they reduce entry-point
-size or improve review. Link each from `design.md` as normative, illustrative, or historical.
-
-Before editing to redistribute normative contracts or decompose existing authority, apply
-`project-doc-authority`'s authority-decomposition workflow for review signals, contract preservation,
-co-reading, routing, and selective-read validation. Purely illustrative additions do not require it.
-
-## Workflow
-
-1. Read project instructions and declared root/parent authority, relevant feature contracts,
-   participating package `doc/design.md` files, and applicable project constraints.
-2. Place each fact in its owning layer. Define the boundary and non-goals first. Name participating
-   packages without specifying private internals, state testable invariants, and identify the
-   lower-level docs that must obey them.
-3. After writing, update a required documentation catalog for a new entry point; related feature
-   docs receive visible consequences and links, and package docs receive local responsibilities
-   and consumed contracts. Schedule implementation only after the slice passes architecture readiness.
+Apply the authority decomposition workflow before pruning or redistributing existing contracts.
+Preserve routing to normative supplements and remove obsolete links when retiring a document.

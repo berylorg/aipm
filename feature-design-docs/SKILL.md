@@ -56,7 +56,8 @@ Capture the user-visible contracts implementation must satisfy:
 - Accessibility, localization, and visible performance expectations.
 - Systems and packages that implement the feature, named without defining their internal contracts.
 
-Put internal dataflow, storage, schema, protocol, provider, cache, lifecycle, and cross-package responsibility details in system docs.
+Keep implementation proposals in checkpoint notes. Route only lasting intent that code cannot
+convey to optional system or package docs according to ownership.
 
 ## Supplemental Files
 

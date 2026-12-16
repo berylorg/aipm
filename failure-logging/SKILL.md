@@ -1,61 +1,35 @@
 ---
 name: failure-logging
-description: Preserve significant invalidated approaches and course corrections under doc/failures. Use when design, implementation, dependency research, migration, testing, or operations reveal an approach is invalid, unsafe, too costly, or conflicts with design or plan authority.
+description: Retrieve relevant prior attempts from Git and preserve consequential failures and corrections in checkpoint history.
 ---
 
-# Failure Logging
+# Failure logging
 
-## Core Rule
+## Before choosing an approach
 
-When an implementation, live-test, dependency, or design approach is invalidated and the course correction is significant enough to preserve for future reasoning, log it under `doc/failures/<scope>.md` unless the project explicitly declares another failure-log path.
+Use targeted history searches for architectural replacements, alternatives to established
+choices, unexpected limitations, recurring failures and consequential dependency behavior.
+Search by subsystem, API, diagnostic and synonyms. Include former failure paths for migrated projects.
 
-Failure logs preserve durable lessons. They do not replace design docs, implementation plans, or bug trackers. If a failure changes target-state design, update the authoritative design docs. Report blockers through `implementation-planning`.
+```sh
+git log -i -G 'Fjall|atomic write batch' -- doc/checkpoints/ doc/failures/
+git log -p -- doc/checkpoints/<id>.md
+git show <deletion-commit>^:doc/checkpoints/<id>.md
+```
 
-Keep one record per durable root failure. When later work exposes another symptom, invalidates an
-intermediate correction, or completes the same lesson, update and compact the existing record
-instead of adding a chronological sibling. Preserve the final invalidated assumption, decisive
-evidence, accepted correction, and unresolved risk; remove routine intermediate attempts and
-superseded test inventories.
+Read the relevant revision, including earlier edits if necessary. Check findings against
+current code, versions, tests and requirements. Missing matches prove nothing. History is evidence.
 
-## When To Log
+## When an approach fails
 
-Log a failure when:
+Stop relying on the invalid assumption. Surface blockers through `implementation-planning`.
+For a consequential correction, create or update the affected checkpoint note. For work
+without a checkpoint, use the planning workflow to assign one when history is worth retaining.
+Record searchable identifiers, the rejected approach, decisive evidence, cause or uncertainty,
+correction and remaining risk. Compact repeated symptoms. Skip routine errors and raw logs.
+Keep sensitive data out of history.
 
-- A planned approach cannot work for a technical reason.
-- A design assumption is contradicted by source code, tests, live behavior, upstream docs, or research.
-- A dependency behaves differently than expected in an integration-relevant way.
-- A migration, copy, restore, retry, cancellation, or rollback approach loses identity, state, provenance, permissions, or user intent.
-- A performance or resource-use assumption fails under realistic conditions.
-- A live-test path exposes a recurring or non-obvious hazard.
-- The project must remember why a plausible approach was rejected.
-
-Do not log routine syntax errors, formatting mistakes, one-off environment issues, or small bugs whose lesson is obvious from the final diff.
-
-Delete a failure record when later review establishes with high confidence that it contains only
-those excluded categories and no authoritative document relies on it. If another record already
-owns the same lesson, merge the durable facts into that survivor and update inbound references
-before deleting the duplicate.
-
-## Entry Content
-
-Keep entries concise and actionable:
-
-- Scope or domain.
-- Attempted or proposed approach.
-- Evidence that invalidated it: command, test, source file, source doc, trace, or observed behavior.
-- Why it failed.
-- Course correction.
-- Affected design docs, work items, tests, or exploration memory notes.
-- Remaining risks or follow-up questions.
-
-Avoid broad transcripts and speculative commentary.
-
-## Workflow
-
-1. Stop relying on the invalid approach.
-2. Decide whether the lesson is durable enough for `doc/failures/<scope>.md`.
-3. Use `implementation-planning` for blockers or changes in delivery order.
-4. Update authoritative design docs if target state changes.
-5. Add or update the one root failure note with evidence and course correction; merge or compact
-   overlapping history rather than accumulating attempt diaries.
-6. Resume only after the contradiction or invalid assumption is resolved according to authority.
+Prefer preventing recurrence through types or boundaries, then detecting it with tests.
+Promote an enduring constraint to its owner when implementation cannot convey the intent.
+Use exploration memory only for independently expensive investigations. Preserve historical
+reasoning through the checkpoint commit and deletion protocol. Create no standing failure log.

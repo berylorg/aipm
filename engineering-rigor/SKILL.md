@@ -13,9 +13,12 @@ the contract, including its permitted failed invocation, manual retry, or rebuil
 behavior, verification, and adversarial review only when an applicable rigor profile, modifier,
 scope-specific statement, or material consequence beyond permitted failures requires them.
 
-Keep rigor authority in design docs, not implementation plans. Use `# Engineering Rigor` as the
-third required top-level section after `# Decisions` in every authoritative feature, system, and
-workspace-project `design.md`.
+Keep rigor authority in design docs. Feature designs require `# Engineering Rigor`.
+For optional system and package docs include this section only for a distinct declaration.
+When a document or section is absent, trace the protected outcome to an applicable existing
+declaration. Apply its profile and modifiers directly without a local restatement. Check for
+uncovered exposure even on direct work. Resolve genuine gaps at the narrowest durable owner
+before implementation. Never drop a guarantee when removing documentation.
 
 ## Rigor Declaration
 
@@ -51,7 +54,7 @@ nontrivial runtime check, trace the concrete fault, affected state or effect sli
 consequence, enforcement mechanism, and why dependency guarantees plus development evidence do not
 cover it. Scope the check to that boundary.
 
-Resolve a missing section or profile through an explicit declaration or explicit inheritance of an
+Resolve an uncovered scope or missing required profile through an explicit declaration or explicit inheritance of an
 unambiguous existing applicable contract. Do not silently invent a profile. Resolve unknown
 identifiers and incompatible declarations in their owning authority. Stop for Operator resolution
 only when an unresolved choice would materially change implementation or acceptance; an explicit,

@@ -13,7 +13,7 @@ or replaces a direct read before editing or relying on exact wording.
 
 This skill covers every Markdown file selected by the project's rag-rat Markdown target. That
 target must include active and supporting AIPM documents, including linked supplements, project GUI
-docs, delivery records, exploration memory, failure records, and project-declared authorities.
+docs, delivery records, exploration memory, and project-declared authorities.
 Archived obsolete documents may be deliberately excluded so they do not rank as live
 authority.
 
