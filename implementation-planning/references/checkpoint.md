@@ -1,9 +1,9 @@
 # Checkpoint working memory
 
-Use `doc/checkpoints/<id>.md` only when it adds information needed to plan, implement,
-verify, accept or resume that checkpoint. Create the directory on demand. A simple
-checkpoint may never need a file. A future one may already have findings worth saving.
-Keep notes in version control while needed. There is no required template.
+Use `doc/checkpoints/<id>.md` when needed to plan, implement, verify, accept or resume
+work, or to preserve consequential decisions and failed approaches. Create the directory
+on demand. A future checkpoint may already need a note. Simple work may never need one.
+Keep notes in version control. There is no required template.
 
 A note can hold the entire proposed implementation architecture, responsibility split,
 alternatives and reasons. Revise it as the implementation evolves. Use `failure-logging`
@@ -40,7 +40,7 @@ and reasons. Never append note contents to the backlog.
 
 Before any deletion, including cancellation or consolidation, transfer outstanding work
 and review the final meaningful contents. Commit that version to Git if needed. Verify
-from the repository root that both commands succeed for the actual note path.
+from the repository root that all three checks pass for the actual note path.
 
 ```sh
 git cat-file -e "HEAD:doc/checkpoints/<id>.md"
@@ -48,7 +48,8 @@ git diff --quiet HEAD -- "doc/checkpoints/<id>.md"
 git diff --cached --quiet HEAD -- "doc/checkpoints/<id>.md"
 ```
 
-Resolve any staged divergence and respect ownership. Delete the unchanged note in
-a subsequent commit, normally with the backlog update. Follow `multi-agent-vcs` for scoped
-commits. Never automatically squash history. If a required commit is unavailable or
-unauthorized, keep the note and report pending cleanup. No note means no archival commit.
+If any check fails, keep the note and reconcile the difference within your ownership.
+If a required commit is unavailable or unauthorized, keep the note and report pending cleanup.
+Once all checks pass, delete the unchanged note in a subsequent commit, normally with the
+backlog update. Follow `multi-agent-vcs` for scoped commits. Never automatically squash
+history. No note means no archival commit.

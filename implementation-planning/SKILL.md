@@ -31,12 +31,12 @@ Before coding each logical piece of work, including work discovered within a che
 identify the consumer and the behavior being introduced, changed, reused or replaced.
 Respect tests-only assignments and temporary constraints from the originating workflow.
 
-1. Use `project-doc-authority` to find the governing specifications and check architecture
-   readiness. Apply `gui` to graphical changes and resolve the `engineering-rigor` contract.
-   Inspect the existing implementation and use `failure-logging` for targeted history lookup
-   where earlier attempts matter. Keep proposed architecture in the optional checkpoint note.
-2. Derive verification from the governing requirements before choosing an approach.
-   Use `demo` for outcomes that warrant a walkthrough.
+1. Use `project-doc-authority` to identify requirements and inspect the implementation.
+   Apply `gui` to graphical work and resolve `engineering-rigor`. Use `failure-logging`
+   for targeted history lookup when earlier attempts matter.
+2. Derive verification from the requirements before choosing an approach. Use `demo`
+   for outcomes that warrant a walkthrough. Check the proposed approach against
+   [architecture readiness](../project-doc-authority/SKILL.md#architecture-readiness).
 3. Check each material requirement against the proposed work, verified existing
    behavior or explicitly planned work. Resolve gaps before coding. Deferring work
    never permits a conflicting implementation.
@@ -72,10 +72,8 @@ as the task name when practical and unambiguous. Keep concurrent work distinct.
 2. Complete required demos and obtain explicit acceptance. Keep every checkpoint covered
    by a shared walkthrough open until its acceptance. Preserve unresolved blockers
    in working notes before a handoff.
-3. Compare the delivered implementation with the note. Preserve only lasting intent that code
-   and tests cannot convey in its owning authority. Keep required evidence, qualifying costly
-   investigations and outstanding work with their owners. Use the [checkpoint history protocol](references/checkpoint.md#preserve-history)
-   before deleting any note. Leave it in place if its final contents are not safely committed.
-4. Check the inventory entry and retire any note in the separate deletion commit. Report completion at
-   checkpoint level. Follow the Operator's continuation scope. A completed assignment
-   does not authorize unrelated work.
+3. Review any note against the delivered outcome. Transfer enduring requirements, evidence,
+   qualifying costly investigations and outstanding work to their owners.
+4. Check the inventory entry. If a note exists, follow the
+   [history protocol](references/checkpoint.md#preserve-history) for its separate deletion.
+   Report completion at checkpoint level and stay within the Operator's continuation scope.

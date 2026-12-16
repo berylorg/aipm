@@ -1,6 +1,6 @@
 ---
 name: feature-design-docs
-description: Maintain authoritative feature docs for user-visible workflows, UI interactions and states (including disabled and error states), rigor, supplements, and mockups. Use system-design-docs for shared internal architecture.
+description: Maintain authoritative feature docs for user-visible workflows, UI interactions and states (including disabled and error states), rigor, supplements, and mockups. Keep implementation plans in checkpoint notes.
 ---
 
 # Feature Design Docs
@@ -11,21 +11,9 @@ Use `doc/features/<feature>/design.md` as the entry point for one coherent featu
 Define what users can observe and under which conditions, including interactions,
 visible state, disabled actions and failures.
 
-Feature docs may name the systems or packages that implement the feature, but they must not define internal cross-package architecture, storage models, provider/backend mechanics, lifecycle state machines, or package-private implementation details.
-
-Feature docs outrank system and package docs for user-visible behavior. System and package docs must satisfy feature contracts without duplicating them.
-
-## Required Structure
-
-Use this design structure:
-
-1. First mandatory section: `# Goals`.
-2. Optional section under goals: `## Non-goals`.
-3. Second mandatory section: `# Decisions`.
-4. Third mandatory section: `# Engineering Rigor`.
-
-State the product problem in the goals. Apply the design structure rules in
-`project-doc-authority` to feature decisions.
+Product behavior belongs here even when a single package implements it.
+Apply the [design structure](../project-doc-authority/SKILL.md#design-structure)
+and [feature authority rules](../project-doc-authority/SKILL.md#feature-docs).
 
 In `# Engineering Rigor`, select the feature scope's versioned rigor profile and modifiers using
 the `engineering-rigor` skill. Put user-visible consequence, recovery, trust, and exposure
@@ -41,8 +29,6 @@ Before writing or updating a feature doc:
 3. Identify the feature's user-visible workflows and non-goals.
 4. Identify UI surfaces, commands, visible states, disabled states, recovery states, and user-facing failure behavior.
 5. Separate feature-owned behavior from system architecture and package-owned reusable boundaries.
-
-Use feature docs for product behavior that cannot honestly be owned by one package.
 
 ## Design Content
 
@@ -61,15 +47,9 @@ convey to optional system or package docs according to ownership.
 
 ## Supplemental Files
 
-Create supplemental feature files only when they reduce entry-point size or improve review quality. Common supplements include UI details, user-flow details, visible state details, mockups, and decision appendices.
-
-When a supplement redistributes normative contracts or an existing feature authority needs
-decomposition, apply the `project-doc-authority` skill's authority-decomposition workflow before
-editing. It governs review signals, co-reading groups, entry-point routing, contract preservation,
-and selective-read validation. Adding a purely illustrative file without redistributing authority
-does not require that workflow.
-
-When adding a supplemental file:
+Use supplements when they improve review or retrieval. Before redistributing contracts,
+apply the [decomposition workflow](../project-doc-authority/SKILL.md#authority-decomposition).
+Purely illustrative additions need no decomposition review.
 
 - Link it from `doc/features/<feature>/design.md`.
 - State whether it is normative, illustrative, or historical.

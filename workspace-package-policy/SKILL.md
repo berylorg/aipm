@@ -7,14 +7,9 @@ description: Apply generic workspace/package boundaries, manifests, filesystem a
 
 ## Core Rule
 
-Use this vocabulary unless a project explicitly declares another one:
-
-- Workspace project: an independently packageable, publishable, deployable, or reusable local artifact.
-- Subproject: a non-root workspace project.
-- Aggregating directory: a directory that is not itself a workspace project but contains workspace projects.
-- Module: a language-level implementation module or source file.
-
-Treat each workspace project as an owned boundary. Enduring shared constraints that implementation cannot convey between sibling projects belong in the owning system doc, not in one sibling's package docs. User-visible shared behavior belongs in the owning feature doc. Use parent or root design docs only when the project explicitly declares them as authority.
+Use the [project vocabulary](../project-doc-authority/SKILL.md#default-vocabulary)
+and [contract placement rules](../project-doc-authority/SKILL.md#contract-placement).
+Keep internal constraints local when one package owns them, even if several features use it.
 
 ## Discover The Boundary
 
@@ -50,12 +45,9 @@ Required API documentation and executable checks remain applicable.
 
 Do not define internal policy for dependencies or behavior policy for consumers unless the package boundary owns that contract.
 
-When normative package authority is split across `doc/design.md` and supplemental files, apply the
-`project-doc-authority` skill's authority-decomposition workflow before redistributing contracts.
-Keep `doc/design.md` as the routing and shared-rule entry point, link each normative supplement with
-its bounded role, and validate that package work can selectively read a complete applicable
-contract. Adding a purely illustrative file without redistributing authority does not require that
-workflow.
+Before redistributing package contracts, apply the
+[decomposition workflow](../project-doc-authority/SKILL.md#authority-decomposition).
+Keep `doc/design.md` as the entry point for shared rules and normative supplements.
 
 ## API And Tests
 

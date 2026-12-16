@@ -53,8 +53,7 @@ evidence-validation, and escalation rules.
 
 ## Spawn Mechanics
 
-Use `fork_turns="none"` by default so the task packet supplies complete context. If recent
-conversation is required, use a bounded fork only when the live tool supports it. When only
-`"none"` and `"all"` are supported, prefer a complete packet with `"none"`; use `"all"` only when
-the task requires inherited history, without model or reasoning overrides. Apply the parent
-skill's root-only spawn and explicit-routing rules; tool restrictions take precedence.
+Default to a complete packet with `fork_turns="none"`. Use bounded history only when needed
+and supported. If only full inheritance is available, use `"all"` only when essential and
+omit model and reasoning overrides. Follow the parent skill's root-only routing rules and
+the live tool's restrictions.

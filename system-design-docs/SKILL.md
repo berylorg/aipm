@@ -21,5 +21,6 @@ Resolve effective rigor with `engineering-rigor`. Declare distinct shared guaran
 needed. Publish a decision once another workstream depends on it. Link consumers without
 duplicating rules. Update any required catalog and reconcile affected delivery work.
 
-Apply the authority decomposition workflow before pruning or redistributing existing contracts.
+Apply [authority decomposition](../project-doc-authority/SKILL.md#authority-decomposition)
+before pruning or redistributing existing contracts.
 Preserve routing to normative supplements and remove obsolete links when retiring a document.

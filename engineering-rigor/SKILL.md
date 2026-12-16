@@ -44,9 +44,9 @@ Use `Modifiers: none` when none apply. Add prose only for scope-specific trust b
 operating envelopes, consequences, or guarantees that catalog identifiers cannot express. Do not
 copy catalog definitions into design docs.
 
-For explicit inheritance, declare the exact inherited profile and applicable modifier identifiers
-and cite the authoritative source and its applicable scope. This uses the same declaration format
-and must resolve to one unambiguous existing contract; an unrelated parent is not a default.
+Where a declaration is required, explicit inheritance may cite one unambiguous applicable
+source and its scope. Use the same format and exact profile and modifier identifiers.
+An optional scope already covered by that source needs no local declaration.
 
 Treat runtime timing, frequency, and whole-scope coverage as separate explicit guarantees. Do not
 infer them from words such as atomic, complete, coherent, or integrity. Before requiring a
@@ -54,11 +54,9 @@ nontrivial runtime check, trace the concrete fault, affected state or effect sli
 consequence, enforcement mechanism, and why dependency guarantees plus development evidence do not
 cover it. Scope the check to that boundary.
 
-Resolve an uncovered scope or missing required profile through an explicit declaration or explicit inheritance of an
-unambiguous existing applicable contract. Do not silently invent a profile. Resolve unknown
-identifiers and incompatible declarations in their owning authority. Stop for Operator resolution
-only when an unresolved choice would materially change implementation or acceptance; an explicit,
-unambiguous inheritance needs no new policy choice.
+Resolve missing required profiles, unknown identifiers and incompatible declarations with
+the owning authority. Never invent a profile. Ask the Operator only when an unresolved
+choice materially affects implementation or acceptance.
 
 Versioned criteria remain binding. Adopting a relaxed `/v2` contract requires an explicit design
 change; generic proportionality guidance never weakens an existing `/v1` declaration or its review
@@ -80,8 +78,7 @@ tools as production applications; relevant parent guarantees still apply to thei
   evidence covers each one.
 - Stop and reconcile incompatible trust, exposure, operating-envelope, or consequence statements
   in their owning design docs.
-- Keep shared user-visible rigor requirements in feature docs, shared technical requirements in
-  system docs, and one workspace project's boundary requirements in its own design doc.
+- Place distinct guarantees by [contract ownership](../project-doc-authority/SKILL.md#contract-placement).
 
 ## Implementation And Review
 

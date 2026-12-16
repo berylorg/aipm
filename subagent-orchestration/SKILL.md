@@ -88,4 +88,6 @@ spawn a polling-only agent.
 Before repeating a test, inspect the effective changed inputs and prior failure or result. Retain
 all required checks; repeat them when inputs or evidence warrant it.
 
-Close or terminate each subagent promptly after its completed handoff is consumed. Keep its identifier until termination is confirmed. If a handoff is incomplete, obtain missing task-local evidence from the same worker, then close it.
+Obtain missing handoff evidence from the same worker. Once the handoff is complete,
+close the worker promptly if the tool supports it and confirm termination. Otherwise
+let it finish and verify its completed status.

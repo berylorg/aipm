@@ -38,7 +38,7 @@ use of temporary storage.
 
 ## Default Vocabulary
 
-- Workspace project: an independently packageable, deployable, or reusable local artifact such as a package, service, library, app, or plugin.
+- Workspace project: an independently packageable, publishable, deployable, or reusable local artifact such as a package, service, library, app, or plugin.
 - Subproject: a non-root workspace project.
 - Aggregating directory: a directory containing workspace projects but not itself one.
 - Module: a language-level module or source file that is not independently packageable.
@@ -75,7 +75,7 @@ rigor declaration. Feature design and other required full design entries use thi
 3. `# Decisions` second.
 4. `# Engineering Rigor` third.
 
-State the problem under `# Goals`. Reserve `# Decisions` for enduring requirements
+Where present, state the problem under `# Goals`. Reserve `# Decisions` for enduring requirements
 and architectural choices that constrain valid implementations. Include conditions
 that affect what must hold. Leave private mechanics open when alternatives preserve
 the contract.
@@ -85,10 +85,9 @@ out of target design. Exclude verification plans, procedures, test instrumentati
 and results. Express any additional required outcome in its owning contract.
 Do not duplicate requirements as acceptance criteria.
 
-Use `# Engineering Rigor` to select the versioned rigor profile and modifiers governing the doc's
-scope. Apply the `engineering-rigor` skill for its declaration format, catalog, composition, and
-conflict rules. Keep generic profile definitions in that skill and scope-specific requirements in
-the owning design entry point or a normative supplement linked from it.
+For `# Engineering Rigor`, follow `engineering-rigor` for versioned profiles, modifiers,
+declaration format, composition and conflicts. Keep generic definitions there and
+scope-specific requirements in the owning design or a linked normative supplement.
 
 ## Authority Decomposition
 
@@ -104,11 +103,12 @@ contract-preservation, co-reading, entry-routing, pruning, and selective-read va
 
 ## Feature Docs
 
-It may define product behavior, UI contracts, user-visible states, disabled and failure behavior, and which systems or packages implement the feature.
+Feature docs govern observable behavior, including UI states, disabled actions and failures,
+even for a single package. They may name the participating systems and packages.
 
-It must not define internal cross-package architecture, storage models, provider or backend mechanics, lifecycle state machines, or package-private details.
+Keep internal architecture, storage models, provider mechanics and private state machines out of feature docs.
 
-For user-visible behavior, feature docs outrank system and package docs, which must satisfy rather than duplicate feature contracts.
+System and package docs must satisfy feature contracts without duplicating them.
 
 Split feature docs, mockups, and other supplements are authoritative only when the feature `design.md` links them and states their role.
 
@@ -120,8 +120,8 @@ Its declaration must identify owning documents, precise semantic boundary, expec
 
 ## System Docs
 
-Keep only enduring internal constraints shared across features or packages that pass the
-retention test above. These satisfy feature requirements and govern affected package boundaries.
+Keep enduring constraints that pass the retention test above and have no single package owner.
+These satisfy feature requirements and govern affected package boundaries.
 
 ## Contract Placement
 
@@ -149,8 +149,8 @@ delivers it. Check those sources before concluding that a decision is missing.
 Before coding, understand the affected implementation and tests. Resolve product requirements,
 enduring constraints and effective rigor. Choose an approach sufficiently clear to implement
 and verify the affected slice. A checkpoint may hold the entire proposed implementation design.
-Direct work needs no note when the approach needs no handoff. A missing optional doc alone
-never blocks work. Existing code demonstrates behavior but cannot authorize a violation.
+A missing optional document alone never blocks work. Existing code shows actual behavior
+but cannot authorize a violation.
 
 Check the following dimensions when they are relevant to the slice:
 
@@ -176,6 +176,11 @@ or retained context leaves a consequential question open.
 
 ## Conflict Handling
 
-If an operator request, plan, implementation, test, or note contradicts design authority, stop and ask the operator to resolve it unless the task explicitly updates the authoritative docs first.
+When governing requirements agree, an implementation, test, plan or note that violates
+them is a discrepancy. Correct it within the assignment or report it for follow-up.
+Never weaken a requirement to match existing behavior.
 
-Design docs must not contradict themselves or each other. Fix any conflict in the authority chain before relying on lower-level docs or code.
+If governing requirements conflict, the intended outcome remains materially unclear or
+the request conflicts with authority, stop dependent work and ask the Operator to resolve
+the choice. When the assignment explicitly changes the contract, update its owner first.
+Continue any authorized investigation or reconciliation that does not assume the outcome.
