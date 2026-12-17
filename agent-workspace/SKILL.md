@@ -67,7 +67,7 @@ entered the conversation. Read only the needed manifest fields or log excerpts i
 
 Retain runs until their last acceptance, review, diagnosis, or recovery consumer is finished; a
 pause or handoff may still need them. Preserve lasting requirements with their owners, expensive
-investigations in exploration memory and consequential failed approaches in checkpoint
+investigations in exploration memory and consequential failed approaches in backlog item
 history. Retain required durable outputs and clean up the exact owned task directory. Replace active references to deleted runs
 with the retained outcome or durable location. Directory placement alone does not prove ownership
 or authorize cleanup of sibling tasks.

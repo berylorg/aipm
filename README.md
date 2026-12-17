@@ -43,17 +43,17 @@ required combined acceptance checks.
 
 The remaining skills protect the workflow around that authority chain:
 
-- `implementation-planning` owns the checkpoint inventory in `doc/backlog.md`.
-  Each checkpoint is accepted as a unit. Optional unnumbered work items
+- `implementation-planning` owns the backlog in `doc/backlog.md`.
+  Each backlog item is accepted as a unit. Optional unnumbered steps
   under it show progress.
   Sequenced work follows document order. Unsequenced ideas await prioritization.
-  Use `doc/checkpoints/<id>.md` only for working context worth saving, then remove
+  Use `doc/backlog/<id>.md` only for working context worth saving, then remove
   it after acceptance in a separate commit. Verify the final note is committed first. Never squash automatically.
 - `demo` plans focused demonstrations and records explicit operator acceptance.
 - `architectural-rework` governs replacement and cutover in `doc/rework/<name>.md`.
   It hands work management to `implementation-planning`.
 - `exploration-memory` preserves reusable findings from costly project investigations and external research under `doc/memory/`.
-- `failure-logging` searches historical attempts and records consequential corrections in checkpoint notes.
+- `failure-logging` searches historical attempts and records consequential corrections in backlog item notes.
 - `subagent-orchestration` chooses direct work or bounded delegation by total team effort, while
   keeping authority, lifecycle cleanup, final judgment, and integration with the main agent.
   It defaults settled implementation work to GPT-6.2 Sol at medium effort when delegation is useful,
@@ -94,7 +94,7 @@ AIPM also includes focused authority and ecosystem skills:
 ### New Feature Without Architectural Rework
 
 1. Design the feature with the AI.
-2. Inspect code and relevant history. Plan the architecture in checkpoint notes when useful.
+2. Inspect code and relevant history. Plan the architecture in backlog item notes when useful.
 3. Resolve rigor and record only durable constraints that future work cannot recover.
 4. Review the docs.
 5. Add a short title to the backlog. Sequence it when delivery order is known.

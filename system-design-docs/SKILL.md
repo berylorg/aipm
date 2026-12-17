@@ -9,7 +9,7 @@ Apply [contract placement](../project-doc-authority/SKILL.md#contract-placement)
 Use `doc/systems/<system>/design.md` only for consequential intent that outlives the work,
 has no single package owner and cannot reliably be recovered from implementation, tests or
 other authority. Keep product requirements in feature docs. Keep implementation plans in
-checkpoint notes. A system can exist without a document.
+backlog item notes. A system can exist without a document.
 
 State what future changes must preserve, when it applies and why a plausible alternative is
 excluded if that affects future decisions. For example, an intentional prohibition on a second

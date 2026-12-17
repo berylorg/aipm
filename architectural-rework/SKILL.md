@@ -8,7 +8,7 @@ description: Replace an existing architecture, choose a transition strategy, gov
 Optimize for a clean final architecture and the least total work to reach it.
 Check existing code, tests, feature requirements and enduring constraints under
 `project-doc-authority`. Use `failure-logging` to look for earlier attempts. The proposed
-replacement architecture may live entirely in checkpoint notes. Identify obsolete responsibilities, surviving consumers
+replacement architecture may live entirely in backlog item notes. Identify obsolete responsibilities, surviving consumers
 and required continuity, including persisted state. Preserve useful implementation
 that already fits. Obsolete tests and interfaces need no preservation merely
 because they exist.

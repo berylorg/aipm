@@ -1,4 +1,4 @@
 interface:
   display_name: "Failure Logging"
-  short_description: "Learn from Git history and record checkpoint failures."
+  short_description: "Learn from Git history and record failures in backlog item notes."
   default_prompt: "Use $failure-logging when implementation, design, dependency, migration, or live-test work invalidates an approach future agents should remember."

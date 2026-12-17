@@ -21,7 +21,7 @@ Use this authority model unless the project explicitly declares another:
 Keep design focused on the intended product, system and package contracts.
 Exclude work progress, task lists, historical results and temporary transition details.
 
-Exploration memory and historical checkpoint findings support reasoning but never override design authority.
+Exploration memory and historical backlog item findings support reasoning but never override design authority.
 
 ## Durable documentation
 
@@ -53,7 +53,7 @@ choice beyond the current work and its intent cannot reliably be recovered from 
 other authorities. A deliberate exclusion may qualify even when the code shows no such path.
 Omit recoverable API inventories, algorithms and wiring. Omit empty documents. Preserve unique
 obligations and rigor coverage before removing a document. Promote a constraint as soon as
-other work depends on it. Keep proposed implementation choices in checkpoint notes as needed.
+other work depends on it. Keep proposed implementation choices in backlog item notes as needed.
 
 An aggregating directory may omit `doc/`; shared `doc/design.md` is allowed only when the project explicitly uses it for decisions across child workspace projects.
 
@@ -134,7 +134,7 @@ Place each contract by asking who owns the fact:
 - Work sequencing, progress, blockers and acceptance status belong to `implementation-planning`.
 - Temporary execution inputs, outputs, logs, and artifacts follow `agent-workspace`'s task
   artifact lifecycle, defaulting to `.aipm/tasks/<name>/`. They supply evidence, not authoritative
-  decisions. Preserve lasting knowledge through design, costly investigation memory or committed checkpoint history.
+  decisions. Preserve lasting knowledge through design, costly investigation memory or committed backlog item history.
 - Root or parent docs own a contract only when the project explicitly assigns them that role.
 
 Do not duplicate shared rules in child docs unless needed to define child-owned behavior.
@@ -148,7 +148,7 @@ delivers it. Check those sources before concluding that a decision is missing.
 
 Before coding, understand the affected implementation and tests. Resolve product requirements,
 enduring constraints and effective rigor. Choose an approach sufficiently clear to implement
-and verify the affected slice. A checkpoint may hold the entire proposed implementation design.
+and verify the affected slice. A backlog item may hold the entire proposed implementation design.
 A missing optional document alone never blocks work. Existing code shows actual behavior
 but cannot authorize a violation.
 

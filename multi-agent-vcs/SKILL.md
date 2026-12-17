@@ -35,5 +35,5 @@ On an index-lock or moved-ref failure, never remove locks or repair state. Reins
 ## Preserve history
 
 Never automatically squash commits or use squash merges, including in single-agent work.
-Only the Operator may squash manually. Keep the final checkpoint note reachable before its
-separate deletion commit as specified in [checkpoint history](../implementation-planning/references/checkpoint.md#preserve-history).
+Only the Operator may squash manually. Keep the final backlog item note reachable before its
+separate deletion commit as specified in [backlog item history](../implementation-planning/references/backlog-item.md#preserve-history).

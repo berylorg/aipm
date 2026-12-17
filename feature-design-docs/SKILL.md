@@ -1,6 +1,6 @@
 ---
 name: feature-design-docs
-description: Maintain authoritative feature docs for user-visible workflows, UI interactions and states (including disabled and error states), rigor, supplements, and mockups. Keep implementation plans in checkpoint notes.
+description: Maintain authoritative feature docs for user-visible workflows, UI interactions and states (including disabled and error states), rigor, supplements, and mockups. Keep implementation plans in backlog item notes.
 ---
 
 # Feature Design Docs
@@ -42,7 +42,7 @@ Capture the user-visible contracts implementation must satisfy:
 - Accessibility, localization, and visible performance expectations.
 - Systems and packages that implement the feature, named without defining their internal contracts.
 
-Keep implementation proposals in checkpoint notes. Route only lasting intent that code cannot
+Keep implementation proposals in backlog item notes. Route only lasting intent that code cannot
 convey to optional system or package docs according to ownership.
 
 ## Supplemental Files
