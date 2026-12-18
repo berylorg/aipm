@@ -20,6 +20,9 @@ Before changing a package or workspace:
 3. Find applicable package-level `doc/design.md` or API docs.
 4. Determine whether the change affects one project, sibling projects, shared infrastructure, or root orchestration.
 5. Consult relevant system docs when a technical decision crosses package boundaries, relevant feature docs when user-visible behavior is affected, and parent/root docs only when the project declares them.
+6. Apply `project-doc-authority` for implementation readiness and its
+   [design change rule](../project-doc-authority/SKILL.md#design-changes)
+   when revising package contracts.
 
 ## Filesystem Policy
 

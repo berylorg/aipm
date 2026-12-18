@@ -18,7 +18,9 @@ For optional system and package docs include this section only for a distinct de
 When a document or section is absent, trace the protected outcome to an applicable existing
 declaration. Apply its profile and modifiers directly without a local restatement. Check for
 uncovered exposure even on direct work. Resolve genuine gaps at the narrowest durable owner
-before implementation. Never drop a guarantee when removing documentation.
+before implementation. Never drop a guarantee when removing documentation. Apply the
+[design change rule](../project-doc-authority/SKILL.md#design-changes)
+when changing the effective rigor contract, including evidence or review obligations.
 
 ## Rigor Declaration
 

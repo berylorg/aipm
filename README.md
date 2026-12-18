@@ -44,11 +44,19 @@ required combined acceptance checks.
 The remaining skills protect the workflow around that authority chain:
 
 - `implementation-planning` owns the backlog in `doc/backlog.md`.
+  After substantive design changes, even during documentation-only work,
+  check affected requirements against current behavior, evidence and open
+  and completed items. Track remaining work without changing past acceptance.
+  Give each item a stable semantic ID such as `edit-autosave` in either section.
   Each backlog item is accepted as a unit. Optional unnumbered steps
   under it show progress.
   Sequenced work follows document order. Unsequenced ideas await prioritization.
   Use `doc/backlog/<id>.md` only for working context worth saving, then remove
   it after acceptance in a separate commit. Verify the final note is committed first. Never squash automatically.
+- Invoke `$aipm-selfhealing` explicitly to audit the workspace for gaps between
+  design, implementation, verification and delivery records. By default it
+  repairs established documentation defects. Request an audit only for a
+  read-only report, or specify a narrower scope.
 - `demo` plans focused demonstrations and records explicit operator acceptance.
 - `architectural-rework` governs replacement and cutover in `doc/rework/<name>.md`.
   It hands work management to `implementation-planning`.
@@ -97,7 +105,8 @@ AIPM also includes focused authority and ecosystem skills:
 2. Inspect code and relevant history. Plan the architecture in backlog item notes when useful.
 3. Resolve rigor and record only durable constraints that future work cannot recover.
 4. Review the docs.
-5. Add a short title to the backlog. Sequence it when delivery order is known.
+5. Update existing backlog items or add uncovered work with a stable ID and short title.
+   Sequence it when delivery order is known.
 6. Implement and verify the outcome under its effective rigor contract. Obtain any
    required review and demonstration acceptance before checking the item.
 

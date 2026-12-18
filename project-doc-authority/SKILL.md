@@ -1,6 +1,6 @@
 ---
 name: project-doc-authority
-description: Use when deciding where to keep project documentation or proposing new durable records. Resolve ownership, design structure, architecture readiness and conflicts.
+description: Use before any implementation and when writing or changing design, placing project documentation or proposing durable records. Resolve governing design, readiness, conflicts and delivery impact.
 ---
 
 # Project Doc Authority
@@ -15,7 +15,7 @@ Use this authority model unless the project explicitly declares another:
 4. Optional system docs at `doc/systems/<system>/design.md` preserve shared architectural intent.
 5. Optional package or workspace-project `doc/design.md` preserves local boundary intent.
 6. Specialized process records own only their declared process constraints.
-7. `implementation-planning` owns work ordering and temporary working notes.
+7. `implementation-planning` owns the delivery inventory and reconciliation with design.
 8. Implementation follows the applicable design and approved assignment.
 
 Keep design focused on the intended product, system and package contracts.
@@ -138,6 +138,15 @@ Place each contract by asking who owns the fact:
 - Root or parent docs own a contract only when the project explicitly assigns them that role.
 
 Do not duplicate shared rules in child docs unless needed to define child-owned behavior.
+
+## Design changes
+
+Every substantive change to authoritative design requires
+[delivery reconciliation](../implementation-planning/SKILL.md#reconcile-delivery)
+before handoff, even on a documentation-only assignment. Include additions,
+revisions, ownership transfers and removals in entry points, normative
+supplements, GUI contracts, rigor declarations and other declared authorities.
+Editorial changes that preserve meaning and ownership need no delivery work.
 
 ## Architecture Readiness
 

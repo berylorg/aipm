@@ -11,7 +11,8 @@ Check existing code, tests, feature requirements and enduring constraints under
 replacement architecture may live entirely in backlog item notes. Identify obsolete responsibilities, surviving consumers
 and required continuity, including persisted state. Preserve useful implementation
 that already fits. Obsolete tests and interfaces need no preservation merely
-because they exist.
+because they exist. Apply the [design change rule](../project-doc-authority/SKILL.md#design-changes)
+to target revisions, including transfers and retirements of responsibilities.
 
 ## Choose a strategy
 

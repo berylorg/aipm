@@ -13,7 +13,9 @@ visible state, disabled actions and failures.
 
 Product behavior belongs here even when a single package implements it.
 Apply the [design structure](../project-doc-authority/SKILL.md#design-structure)
-and [feature authority rules](../project-doc-authority/SKILL.md#feature-docs).
+and [feature authority rules](../project-doc-authority/SKILL.md#feature-docs). Follow its
+[design change rule](../project-doc-authority/SKILL.md#design-changes)
+for feature contracts and normative supplements.
 
 In `# Engineering Rigor`, select the feature scope's versioned rigor profile and modifiers using
 the `engineering-rigor` skill. Put user-visible consequence, recovery, trust, and exposure

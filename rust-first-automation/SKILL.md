@@ -38,8 +38,8 @@ owns the protocol and state machine; the shell layer remains disposable and cont
 - Route the replacement through implementation-planning before editing implementation.
 - Apply the project's cutover rules when replacing authoritative automation or changing
   architecture. Keep one live implementation authority.
-- Reconstruct the required contract from authoritative docs, schemas, and acceptance tests rather
-  than translating shell statements mechanically.
+- Resolve the required contract through `project-doc-authority`. Use existing
+  scripts, tests and non-authoritative schemas as evidence when checking coverage.
 - Preserve accepted historical evidence unchanged. A new implementation or input identity requires
   a fresh mutable run and requalification before new evidence can be accepted.
 - If an immutable input, frozen protocol, or active plan forbids the replacement, stop and notify

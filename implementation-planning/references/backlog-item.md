@@ -5,6 +5,10 @@ work, or to preserve consequential decisions and failed approaches. Create the d
 on demand. A future backlog item may already need a note. Simple work may never need one.
 Keep notes in version control. There is no required template.
 
+Use the [backlog item ID](backlog.md) as the filename stem. For example,
+`edit-autosave` uses `doc/backlog/edit-autosave.md`. Keep all step details
+in that same note.
+
 A note can hold the entire proposed implementation architecture, responsibility split,
 alternatives and reasons. Revise it as the implementation evolves. Use `failure-logging`
 for consequential corrections. Promote enduring constraints as soon as independently needed.

@@ -3,6 +3,7 @@
   "description": "Skills for project design, planning, engineering rigor, and delivery.",
   "skills": [
     "./agent-workspace",
+    "./aipm-selfhealing",
     "./architectural-rework",
     "./cargo-projects",
     "./demo",

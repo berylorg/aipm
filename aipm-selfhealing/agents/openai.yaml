@@ -1,0 +1,7 @@
+interface:
+  display_name: "AIPM Self-Healing"
+  short_description: "Audit design, implementation and delivery coverage"
+  default_prompt: "Use $aipm-selfhealing to audit workspace design against implementation and delivery records in both directions, repair established documentation defects and verify the result."
+
+policy:
+  allow_implicit_invocation: false

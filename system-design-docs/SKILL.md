@@ -19,7 +19,8 @@ algorithms and history that add no lasting constraint. Use only useful headings.
 Check affected features, existing implementation, package contracts and declared project rules.
 Resolve effective rigor with `engineering-rigor`. Declare distinct shared guarantees here when
 needed. Publish a decision once another workstream depends on it. Link consumers without
-duplicating rules. Update any required catalog and reconcile affected delivery work.
+duplicating rules. Update any required catalog and apply the
+[design change rule](../project-doc-authority/SKILL.md#design-changes).
 
 Apply [authority decomposition](../project-doc-authority/SKILL.md#authority-decomposition)
 before pruning or redistributing existing contracts.

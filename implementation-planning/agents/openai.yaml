@@ -1,4 +1,4 @@
 interface:
   display_name: "Implementation Planning"
-  short_description: "Sequence work and deliver verifiable backlog items"
-  default_prompt: "Use $implementation-planning to select, plan, resume and verify work with a compact backlog and optional backlog item notes."
+  short_description: "Reconcile design and deliver verified backlog items"
+  default_prompt: "Use $implementation-planning to reconcile governing requirements and verified behavior with the backlog and backlog item notes, then plan or deliver only assigned work."

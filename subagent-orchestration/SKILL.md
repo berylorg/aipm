@@ -13,6 +13,11 @@ Only the persistent root orchestrator may call `spawn_agent`. A spawned subagent
 
 Delegating transfers execution responsibility, never authority. The main thread validates decision-relevant evidence and integrates the result. Before routing implementation, verification, or review, resolve the effective engineering-rigor contract from applicable design authorities. It determines required review and evidence, never a rigor-profile-to-model mapping. Apply `engineering-rigor` rules for inheritance and missing declarations; resolve any remaining material acceptance choice before routing.
 
+Before assigning implementation, apply
+[architecture readiness](../project-doc-authority/SKILL.md#architecture-readiness).
+The root ensures [delivery reconciliation](../implementation-planning/SKILL.md#reconcile-delivery)
+at integration, including for delegated design changes.
+
 Supply relevant backlog item decisions, existing implementation, historical findings and durable
 constraints to workers. Review against product requirements and effective rigor. Do not require
 permanent documentation for implementation choices that pass readiness.

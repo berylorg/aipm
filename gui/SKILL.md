@@ -25,8 +25,10 @@ GUI implementation and review must conform to these authoritative contracts:
 - Built-in widget specs bundled with this skill.
 - External widget specs registered in `doc/gui/external-specs.md`.
 
-Use only the listed project-local paths for new widget specs and contracts. Update GUI authority
-before implementing uncovered behavior, layout, slots, or reusable semantics.
+Apply the [design change rule](../project-doc-authority/SKILL.md#design-changes)
+when revising GUI contracts. Use only the listed project-local paths for new
+widget specs and contracts. Update GUI authority before implementing
+uncovered behavior, layout, slots, or reusable semantics.
 
 Before implementing a GUI interaction, trace it from the owning feature to its
 window and slot. Read the host feature's composition rules and the applicable

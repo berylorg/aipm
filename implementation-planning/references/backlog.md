@@ -1,6 +1,8 @@
 # Backlog
 
-Keep the project's known work in `doc/backlog.md`. A backlog item records intent.
+Use `doc/backlog.md` as the compact index of known work. Keep detail in
+[backlog item notes](backlog-item.md) and [reconcile both](../SKILL.md#reconcile-delivery).
+A backlog item records intent.
 It implies no completed design, planning, architectural approval or readiness.
 
 ```markdown
@@ -10,29 +12,36 @@ It implies no completed design, planning, architectural approval or readiness.
 
 ### Standalone qualification
 
-- [x] 11.8 JavaScript memory budget
-- [ ] 11.9 Autosave and final save
+- [x] `javascript-memory` JavaScript memory budget
+- [ ] `edit-autosave` Autosave and final save
   - [x] Save edits after a pause
   - [ ] Flush pending edits on exit
 
 ## Unsequenced
 
-- [ ] Remote execution
+- [ ] `proxy-remote` Remote execution
 ```
 
-- Use short descriptive group headings as needed. Each row is exactly one checkbox,
-  an ID where applicable and a short title. No supporting paragraphs, instructions,
+- Use short descriptive group headings as needed. Each backlog item has one checkbox,
+  an ID and a short title. No supporting paragraphs, instructions,
   dependencies, acceptance criteria, test counts, review history or evidence links.
+- Format each backlog item ID as inline code immediately after the
+  checkbox in both sections. Wrap only the ID in backticks.
+- Give each backlog item a stable semantic ID. Use
+  lowercase ASCII words separated by single hyphens. Prefer two to four words
+  naming the domain and capability, with a shared domain prefix for related work.
+  Omit numbers, order, priority and status. Keep IDs unique across project history.
+  Preserve them through title changes, reordering and promotion. When splitting
+  work, assign each new backlog item its own semantic ID.
 - Document order within Sequenced is the current delivery order. Express dependencies
-  through ordering wherever possible. Preserve assigned IDs when reordering. Give
-  each sequenced backlog item a unique stable filename-safe ID. Never reuse an ID.
-- A backlog item may have one level of indented steps. Each has only a
+  through ordering wherever possible.
+- Only a backlog item may have a working note. Indent steps one level. Each step has only a
   checkbox and short title. Steps have no IDs, files or separate acceptance.
   Check each when implemented and verified. Keep the backlog item open until
   its own acceptance requirements are met.
-- Put ideas awaiting prioritization under Unsequenced. Assign an ID when needed for
-  notes or references. Preserve it when promoted. Never autonomously start or promote
-  unsequenced work. Readiness is assessed separately. An explicit assignment authorizes
+- Put ideas and outstanding obligations awaiting prioritization under Unsequenced.
+  Never autonomously start or promote unsequenced work. Readiness is assessed
+  separately. An explicit assignment authorizes
   work on that item without authorizing the rest of the section.
 - Keep blocked items unchecked. Move dependent work behind its prerequisites and
   externally blocked work behind actionable items. Preserve priority among
