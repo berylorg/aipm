@@ -40,19 +40,24 @@ Concurrent writes require disjoint paths. Workers report unassigned shared chang
 
 ## Model and Reasoning Routing
 
-Before the first spawn, read [model routing](references/model-routing.md) for starting routes,
-effort limits, availability checks, and spawn mechanics. Identify the deliverable and difficulty;
-select model capability for judgment and reasoning depth for analysis, setting both explicitly
-when supported. Default to a fresh context and complete packet.
+Before the first spawn, read [model routing](references/model-routing.md) for selection,
+effort limits, availability, cost and spawn mechanics. Read only the relevant
+[activity routes](references/model-routing.md#activity-routes) as needed. Identify the AIPM activity,
+deliverable and evidence needed for acceptance. Choose model capability for the judgment or
+visual interpretation required, then reasoning effort for the depth of analysis and iteration.
+Set both explicitly when supported. Default to a fresh context and complete packet.
 
 Use the task routes as starting points, adjusting for ambiguity, complexity, consequence, and objective verifiability. Choose the appropriate route directly; do not require every task to start on Luna. Keep work on the configured main profile if a mapped route is unavailable and direct execution is safe and satisfies required independence; otherwise report the route as blocked.
 
-Repair missing context/unclear packets and partition broad extraction before escalating. Increase
-reasoning one level only for insufficient analysis under known rules; increase model capability
-for insufficient ambiguity handling, synthesis, or judgment without automatically increasing effort.
-Use `xhigh` only for demonstrated depth needs; consequence alone does not require maximum effort.
-The routing reference defines supported/prohibited efforts and the Quality-First exception, which
-requires current-task Operator authorization. Independent review does not require
+Repair missing context or unclear packets and partition broad extraction before escalating.
+For insufficient analysis under known rules, increase reasoning one level within the
+[model limits](references/model-routing.md#effort-and-availability). For inadequate
+synthesis or judgment, change model without automatically increasing effort.
+On Luna or Sol, choose `xhigh` directly when the task clearly requires deep analysis or repeated testing
+and revision, or escalate to it when evidence shows that need. Consequence alone is insufficient.
+Default Astra to `medium`. Reserve its ceiling of `high` for exceptional cases
+such as critical review with unresolved risk. Never escalate Astra automatically.
+Independent review does not require
 `gpt-6.3-astra` or a second pass over every Sol result. Preserve acceptance gates regardless of route.
 
 ## Task Packets and Handoffs
